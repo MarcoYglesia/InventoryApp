@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelfie</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-dark: #0F6E56;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --red: #E24B4A;
+    --red-light: #FCEBEB;
+    --red-dark: #791F1F;
+    --blue-light: #E6F1FB;
+    --blue-dark: #185FA5;
+    --purple-light: #EEEDFE;
+    --purple-dark: #3C3489;
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.08);
+    --text: #1a1a18;
+    --muted: #888780;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+  .phone {
+    width: 360px;
+    height: 720px;
+    background: var(--bg);
+    border-radius: 44px;
+    border: 6px solid #d0cec8;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    flex-shrink: 0;
+  }
+
+  /* SCREENS — each fills the phone exactly */
+  .screen { display: none; flex-direction: column; height: 100%; }
+  .screen.active { display: flex; }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); }
+  .logo span { color: var(--green); }
+  .icon-btn {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    background: #f5f4f0;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; position: relative;
+  }
+  .notif-dot {
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    position: absolute; top: 5px; right: 5px;
+    border: 1.5px solid white;
+  }
+
+  /* SCROLL CONTENT */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px 32px;
+    background: var(--bg);
+    scrollbar-width: none;
+  }
+  .content::-webkit-scrollbar { display: none; }
+
+  /* BOTTOM NAV */
+  .bottomnav {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px 0 20px;
+    flex-shrink: 0;
+
+    position: relative;   /* ADD THIS */
+    z-index: 10;          /* ADD THIS */
+    overflow: visible;    /* ADD THIS */
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 3px; cursor: pointer; flex: 1;
+  }
+  .nav-label { font-size: 10px; color: var(--muted); }
+  .nav-label.active { color: var(--green); }
+  .nav-icon { width: 22px; height: 22px; }
+  .fab {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -20px;
+    border: 3px solid white;
+    cursor: pointer;
+    transition: transform 0.15s;
+
+    position: relative;  /* ADD THIS */
+    z-index: 11;         /* ADD THIS */
+  }
+  .fab:active { transform: scale(0.95); }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 14px;
+    box-shadow: var(--shadow);
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+  .stat-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 14px;
+  }
+  .stat-num { font-size: 26px; font-weight: 500; color: var(--text); }
+  .stat-label { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* BADGES */
+  .badge {
+    font-size: 10px; font-weight: 500;
+    padding: 3px 8px; border-radius: 20px;
+    white-space: nowrap;
+  }
+  .badge-ok { background: var(--green-light); color: var(--green-dark); }
+  .badge-low { background: var(--amber-light); color: var(--amber); }
+  .badge-out { background: var(--red-light); color: var(--red-dark); }
+  .badge-expiring {
+    background: #FFF3CD;
+    color: #B54708;
+  }
+
+  .badge-opened {
+    background: #EDE9FE;
+    color: #5B21B6;
+  }
+
+  .badge-buy {
+    background: #E0F2FE;
+    color: #0369A1;
+  }
+
+  /* SECTION HEADER */
+  .sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .sec-title { font-size: 14px; font-weight: 500; color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .sec-sub { font-size: 11px; color: var(--muted); }
+
+  /* FAVORITES STRIP */
+  .favs-scroll {
+    display: flex; gap: 8px;
+    overflow-x: auto; padding-bottom: 4px;
+    margin-bottom: 18px;
+    scrollbar-width: none;
+  }
+  .favs-scroll::-webkit-scrollbar { display: none; }
+  .fav-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    min-width: 74px; flex-shrink: 0;
+  }
+  .fav-icon {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fav-name { font-size: 11px; font-weight: 500; color: var(--text); text-align: center; }
+
+  /* ITEM ROWS */
+  .items-list { display: flex; flex-direction: column; gap: 8px; }
+  .item-row {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .item-left { display: flex; align-items: center; gap: 10px; }
+  .item-icon { width: 34px; height: 34px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+  .item-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .item-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .item-right { display: flex; align-items: center; gap: 6px; }
+
+  /* PAGE TITLE */
+  .page-greeting { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .page-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--text); margin-bottom: 16px; }
+
+  /* NOTIF PANEL */
+  .notif-panel {
+    display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--surface); z-index: 30; flex-direction: column;
+  }
+  .notif-panel.open { display: flex; }
+  .notif-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .notif-head-title { font-size: 15px; font-weight: 500; color: var(--text); }
+  .close-btn { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--muted); line-height: 1; }
+  .notif-item { padding: 13px 20px; border-bottom: 1px solid var(--border); display: flex; gap: 10px; }
+  .n-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .n-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+  .n-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* BOTTOM SHEET */
+  .sheet-overlay {
+    display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.3); z-index: 20; align-items: flex-end;
+  }
+  .sheet-overlay.open { display: flex; }
+  .sheet {
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    width: 100%; padding: 20px 16px 28px;
+  }
+  .sheet-title { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 4px; }
+  .sheet-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .sheet input, .sheet select {
+    width: 100%; padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 13px; color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 10px; outline: none;
+  }
+  .sheet input:focus, .sheet select:focus { border-color: var(--green); }
+  .sheet-actions { display: flex; gap: 8px; }
+  .btn-cancel {
+    flex: 1; padding: 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-size: 13px; color: var(--muted);
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-confirm {
+    flex: 1; padding: 10px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--green);
+    font-size: 13px; font-weight: 500; color: white;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.15s;
+  }
+  .btn-confirm:active { opacity: 0.85; }
+
+  /* SHOPPING LIST */
+  .shop-item {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 8px;
+    transition: opacity 0.3s;
+  }
+  .shop-item.done { opacity: 0.45; }
+  .check-box {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .check-box.checked { background: var(--green); border-color: var(--green); }
+  .shop-name { font-size: 13px; font-weight: 500; color: var(--text); flex: 1; }
+  .shop-cat { font-size: 11px; color: var(--muted); }
+
+  /* SHARED SCREEN */
+  .my-card { margin-bottom: 16px; }
+  .my-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .avatar-lg {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--green-light);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .household-row {
+    display: flex; align-items: center; gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .member-row {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .mem-left { display: flex; align-items: center; gap: 10px; }
+  .mem-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; flex-shrink: 0;
+  }
+  .remove-btn {
+    width: 28px; height: 28px;
+    border-radius: var(--radius-sm);
+    background: var(--bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .btn-add-member {
+    display: flex; align-items: center; gap: 5px;
+    background: var(--green); border: none;
+    border-radius: var(--radius-sm);
+    padding: 7px 12px; cursor: pointer;
+    font-size: 12px; font-weight: 500; color: white;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ADD ITEM SCREEN */
+  .add-form { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .form-input {
+    width: 100%; padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 14px; color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--green); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn-submit {
+    width: 100%; padding: 13px;
+    background: var(--green); border: none;
+    border-radius: var(--radius);
+    font-size: 14px; font-weight: 500; color: white;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer; margin-top: 4px;
+    transition: opacity 0.15s;
+  }
+  .btn-submit:active { opacity: 0.85; }
+  .toast {
+    position: absolute; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: white;
+    font-size: 12px; padding: 8px 16px;
+    border-radius: 20px; z-index: 50;
+    opacity: 0; transition: opacity 0.3s;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .category-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+  }
+
+  .category-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .category-card-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .category-card-count {
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="phone" id="app">
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- NOTIFICATION PANEL (global overlay) -->
+  <div class="notif-panel" id="notifPanel">
+    <div class="notif-head">
+      <span class="notif-head-title">Notifications</span>
+      <button class="close-btn" onclick="closeNotif()">✕</button>
+    </div>
+    <div id="notifList">
+      <div class="notif-item">
+        <div class="n-dot" style="background:var(--red);"></div>
+        <div><div class="n-text">Olive oil is running low</div><div class="n-sub">Pantry · 1 unit remaining</div></div>
+      </div>
+      <div class="notif-item">
+        <div class="n-dot" style="background:var(--red);"></div>
+        <div><div class="n-text">Paper towels almost out</div><div class="n-sub">Household · 2 rolls left</div></div>
+      </div>
+      <div class="notif-item">
+        <div class="n-dot" style="background:#EF9F27;"></div>
+        <div><div class="n-text">Milk expires in 2 days</div><div class="n-sub">Fridge · Check before use</div></div>
+      </div>
+      <div class="notif-item">
+        <div class="n-dot" style="background:var(--red);"></div>
+        <div><div class="n-text">Dish soap running low</div><div class="n-sub">Cleaning · 1 bottle left</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD MEMBER SHEET -->
+  <div class="sheet-overlay" id="addMemberSheet">
+    <div class="sheet">
+      <div class="sheet-title">Add a member</div>
+      <div class="sheet-sub">Invite someone to view and edit your inventory</div>
+      <input type="text" id="newMemberName" placeholder="Full name" />
+      <input type="text" id="newMemberEmail" placeholder="Email address" />
+      <div class="sheet-actions">
+        <button class="btn-cancel" onclick="closeAddMember()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmAddMember()">Send invite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REMOVE MEMBER SHEET -->
+  <div class="sheet-overlay" id="removeMemberSheet">
+    <div class="sheet">
+      <div class="sheet-title" id="removeSheetTitle">Remove member?</div>
+      <div class="sheet-sub">They'll lose access to your household inventory.</div>
+      <button class="btn-confirm" style="width:100%;background:#FCEBEB;color:var(--red-dark);margin-bottom:8px;" onclick="confirmRemoveMember()">Remove member</button>
+      <button class="btn-cancel" style="width:100%;" onclick="closeRemoveMember()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: HOME ===== -->
+  <div class="screen active" id="screen-home">
+    <div class="topbar">
+      <div class="icon-btn">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/>
+          <rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/>
+          <rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/>
+        </svg>
+      </div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div class="icon-btn" onclick="openNotif()" style="cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/>
+          <path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/>
+        </svg>
+        <div class="notif-dot" id="notifDot"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="page-greeting">Good morning, Alex</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div class="page-title" style="margin-bottom:0;">Your inventory</div>
+        <div style="text-align:right;">
+          <div style="font-size:10px;color:var(--muted);">Last updated</div>
+          <div id="lastUpdatedText" style="font-size:11px;font-weight:500;color:var(--text);">
+            Just now · You
+          </div>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="totalCount">0</div>
+          <div class="stat-label">Total items</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" style="color:var(--red);" id="lowCount">0</div>
+          <div class="stat-label">Running low</div>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 1.5l1.1 2.2 2.4.4-1.7 1.7.4 2.4L7 6.6l-2.2 1.1.4-2.4L3.5 3.6l2.4-.4L7 1.5z" fill="#BA7517"/>
+          </svg>
+          Favorites
+        </div>
+        <span class="sec-sub">repeat purchases · 2 months</span>
+      </div>
+      <div class="favs-scroll" id="favsStrip"></div>
+
+      <div class="sec-title" style="margin-bottom:10px;">All items</div>
+      <div class="items-list" id="homeItemsList"></div>
+    </div>
+
+    <div class="bottomnav">
+      <div class="nav-item" onclick="navigate('home')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none">
+          <path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#1D9E75" stroke-width="1.5" fill="none"/>
+        </svg>
+        <span class="nav-label active">Home</span>
+      </div>
+      <div class="nav-item" onclick="navigate('inventory')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/>
+          <rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/>
+          <rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/>
+          <rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/>
+        </svg>
+        <span class="nav-label">Inventory</span>
+      </div>
+      <div class="nav-item" onclick="navigate('add')">
+        <div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <span class="nav-label" style="margin-top:6px;">Add</span>
+      </div>
+      <div class="nav-item" onclick="navigate('shopping')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none">
+          <path d="M4 5h14M4 9h10M4 13h12M4 17h8" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="nav-label">Shopping</span>
+      </div>
+      <div class="nav-item" onclick="navigate('shared')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none">
+          <circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/>
+          <circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/>
+          <path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="nav-label">Shared</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: INVENTORY ===== -->
+  <div class="screen" id="screen-inventory">
+    <div class="topbar">
+      <div class="icon-btn" onclick="navigate('home')" style="cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div class="icon-btn" onclick="openNotif()" style="cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/>
+          <path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/>
+        </svg>
+        <div class="notif-dot"></div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="page-title" id="inventoryTitle">Inventory</div>
+
+      <div id="inventoryCategoryView">
+        <div id="categoryGrid"></div>
+      </div>
+
+      <div id="inventoryItemsView" style="display:none;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <button class="btn-cancel" style="width:auto;padding:8px 12px;" onclick="backToCategories()">Back</button>
+          <input
+                  type="text"
+                  class="form-input"
+                  id="searchInput"
+                  placeholder="Search items in category..."
+                  oninput="renderInventory()"
+                  style="margin-bottom:0;"
+          >
+        </div>
+        <div id="inventoryList"></div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nav-item" onclick="navigate('home')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg>
+        <span class="nav-label">Home</span>
+      </div>
+      <div class="nav-item" onclick="navigate('inventory')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/>
+          <rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/>
+          <rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/>
+          <rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/>
+        </svg>
+        <span class="nav-label active">Inventory</span>
+      </div>
+      <div class="nav-item" onclick="navigate('add')">
+        <div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <span class="nav-label" style="margin-top:6px;">Add</span>
+      </div>
+      <div class="nav-item" onclick="navigate('shopping')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><path d="M4 5h14M4 9h10M4 13h12M4 17h8" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-label">Shopping</span>
+      </div>
+      <div class="nav-item" onclick="navigate('shared')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-label">Shared</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: ADD ITEM ===== -->
+  <div class="screen" id="screen-add">
+    <div class="topbar">
+      <div class="icon-btn" onclick="navigate('home')" style="cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="content">
+      <div class="page-title">Add item</div>
+      <div class="add-form">
+        <div class="form-group">
+          <label class="form-label">Item name</label>
+          <input class="form-input" id="addName" type="text" placeholder="e.g. Olive oil">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select class="form-input" id="addCategory">
+              <option>Pantry</option>
+              <option>Fridge</option>
+              <option>Cleaning</option>
+              <option>Household</option>
+              <option>Personal Care</option>
+              <option>Beauty</option>
+              <option>Health</option>
+              <option>Other</option>            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <select class="form-input" id="addLocation">
+              <option>Kitchen</option>
+              <option>Bathroom</option>
+              <option>Garage</option>
+              <option>Laundry</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Quantity</label>
+            <input class="form-input" id="addQty" type="number" min="0" value="1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Unit</label>
+            <select class="form-input" id="addUnit">
+              <option>units</option>
+              <option>bottles</option>
+              <option>boxes</option>
+              <option>rolls</option>
+              <option>bags</option>
+              <option>cans</option>
+              <option>oz</option>
+              <option>lbs</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-input" id="addStatus">
+            <option value="ok">In stock</option>
+            <option value="low">Low</option>
+            <option value="out">Out</option>
+            <option value="expiring">Expiring soon</option>
+            <option value="opened">Opened</option>
+            <option value="buy">Need to buy</option>
+          </select>
+        </div>
+        <button class="btn-submit" onclick="addItem()">Add to inventory</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: SHOPPING LIST ===== -->
+  <div class="screen" id="screen-shopping">
+    <div class="topbar">
+      <div class="icon-btn" onclick="navigate('home')" style="cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div class="icon-btn" onclick="openAddShopItem()" style="cursor:pointer;background:var(--green);">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+    <div class="content">
+      <div class="page-title">Shopping list</div>
+      <div id="shoppingList"></div>
+      <div style="margin-top:16px;padding:12px;background:var(--green-light);border-radius:var(--radius);border:1px solid rgba(29,158,117,0.2);">
+        <div style="font-size:12px;font-weight:500;color:var(--green-dark);margin-bottom:2px;">One-tap to inventory</div>
+        <div style="font-size:11px;color:var(--green-dark);opacity:0.8;">Check off an item and it moves straight to your inventory (FR3)</div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nav-item" onclick="navigate('home')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg>
+        <span class="nav-label">Home</span>
+      </div>
+      <div class="nav-item" onclick="navigate('inventory')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/></svg>
+        <span class="nav-label">Inventory</span>
+      </div>
+      <div class="nav-item" onclick="navigate('add')">
+        <div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <span class="nav-label" style="margin-top:6px;">Add</span>
+      </div>
+      <div class="nav-item" onclick="navigate('shopping')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><path d="M4 5h14M4 9h10M4 13h12M4 17h8" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-label active">Shopping</span>
+      </div>
+      <div class="nav-item" onclick="navigate('shared')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-label">Shared</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD SHOP ITEM SHEET -->
+  <div class="sheet-overlay" id="addShopSheet">
+    <div class="sheet">
+      <div class="sheet-title">Add to shopping list</div>
+      <div class="sheet-sub">Add an item you need to pick up</div>
+      <input type="text" id="shopItemName" placeholder="Item name" />
+      <select id="shopItemCat" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-size:13px;font-family:'DM Sans',sans-serif;margin-bottom:10px;color:var(--text);outline:none;">
+        <option>Pantry</option><option>Fridge</option><option>Cleaning</option><option>Household</option><option>Other</option>
+      </select>
+      <div class="sheet-actions">
+        <button class="btn-cancel" onclick="closeAddShopItem()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmAddShopItem()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN: SHARED ===== -->
+  <div class="screen" id="screen-shared">
+    <div class="topbar">
+      <div class="icon-btn" onclick="navigate('home')" style="cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="content">
+      <div class="page-title">Household</div>
+
+      <div class="card my-card">
+        <div class="my-top">
+          <div class="avatar-lg">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <circle cx="11" cy="8" r="4" stroke="#0F6E56" stroke-width="1.4"/>
+              <path d="M3 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#0F6E56" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:15px;font-weight:500;color:var(--text);">Alex Johnson</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">Owner · full access</div>
+          </div>
+        </div>
+        <div class="household-row">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6L6.5 1.5 11.5 6v5.5a.5.5 0 0 1-.5.5H8.5V9h-4v3H2a.5.5 0 0 1-.5-.5V6z" stroke="#888780" stroke-width="1.1"/></svg>
+          <span style="font-size:11px;color:var(--muted);">Household:</span>
+          <span style="font-size:13px;font-weight:500;color:var(--text);">The Johnson Home</span>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <div class="sec-title">Members <span id="memberCount" style="color:var(--muted);font-weight:400;font-size:13px;">(3)</span></div>
+        <button class="btn-add-member" onclick="document.getElementById('addMemberSheet').classList.add('open')">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Add member
+        </button>
+      </div>
+
+      <div id="membersList">
+        <div class="member-row" data-id="m0">
+          <div class="mem-left">
+            <div class="mem-avatar" style="background:#E6F1FB;color:#0C447C;">SJ</div>
+            <div><div style="font-size:13px;font-weight:500;color:var(--text);">Sam Johnson</div><div style="font-size:11px;color:var(--muted);">Can view &amp; edit</div></div>
+          </div>
+          <div class="remove-btn" onclick="openRemoveMember('m0','Sam Johnson')">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="member-row" data-id="m1">
+          <div class="mem-left">
+            <div class="mem-avatar" style="background:#FBEAF0;color:#72243E;">MR</div>
+            <div><div style="font-size:13px;font-weight:500;color:var(--text);">Morgan Rivera</div><div style="font-size:11px;color:var(--muted);">Can view &amp; edit</div></div>
+          </div>
+          <div class="remove-btn" onclick="openRemoveMember('m1','Morgan Rivera')">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="member-row" data-id="m2">
+          <div class="mem-left">
+            <div class="mem-avatar" style="background:#EEEDFE;color:#3C3489;">TL</div>
+            <div><div style="font-size:13px;font-weight:500;color:var(--text);">Taylor Lee</div><div style="font-size:11px;color:var(--muted);">Can view only</div></div>
+          </div>
+          <div class="remove-btn" onclick="openRemoveMember('m2','Taylor Lee')">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bottomnav">
+      <div class="nav-item" onclick="navigate('home')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg>
+        <span class="nav-label">Home</span>
+      </div>
+      <div class="nav-item" onclick="navigate('inventory')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/></svg>
+        <span class="nav-label">Inventory</span>
+      </div>
+      <div class="nav-item" onclick="navigate('add')">
+        <div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <span class="nav-label" style="margin-top:6px;">Add</span>
+      </div>
+      <div class="nav-item" onclick="navigate('shopping')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><path d="M4 5h14M4 9h10M4 13h12M4 17h8" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-label">Shopping</span>
+      </div>
+      <div class="nav-item" onclick="navigate('shared')">
+        <svg class="nav-icon" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#1D9E75" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#1D9E75" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="nav-label active">Shared</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const iconMap = {
+  Pantry: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="2" width="6" height="10" rx="2" stroke="#0F6E56" stroke-width="1.2"/><path d="M5 6h6" stroke="#0F6E56" stroke-width="1.2"/></svg>`,
+  Fridge: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="4" y="2" width="8" height="12" rx="2" stroke="#185FA5" stroke-width="1.2"/><path d="M4 7h8" stroke="#185FA5" stroke-width="1.2"/></svg>`,
+  Cleaning: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3C5.5 3 4 5 4 7.5c0 2 1.2 4 4 4s4-2 4-4.5C12 5 10.5 3 8 3z" stroke="#633806" stroke-width="1.2" fill="none"/></svg>`,
+  Household: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="4" width="10" height="7" rx="1.5" stroke="#3B6D11" stroke-width="1.2"/><path d="M6 4V3M10 4V3" stroke="#3B6D11" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+  'Personal Care': `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#534AB7" stroke-width="1.2"/><path d="M8 5v3l2 2" stroke="#534AB7" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+  Beauty: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <path d="M5 2h6l1 3H4l1-3zM4 5h8l-1 9H5L4 5z" stroke="#B83280" stroke-width="1.2"/>
+</svg>`,
+
+  Health: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+  <path d="M8 3v10M3 8h10" stroke="#C53030" stroke-width="1.5" stroke-linecap="round"/>
+</svg>`,
+  Other: `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#888780" stroke-width="1.2"/></svg>`
+};
+const bgMap = {
+  Pantry:'#E1F5EE', Fridge:'#E6F1FB', Cleaning:'#FAEEDA',
+  Household:'#EAF3DE', 'Personal Care':'#EEEDFE', Other:'#F1EFE8',
+  Beauty: '#FCE7F3',
+  Health: '#FEE2E2'
+};
+let selectedInventoryCategory = null;
+
+let lastUpdated = {
+  user: "Taylor",
+  time: new Date()
+};
+
+let inventory = [
+  {id:1, name:'Olive oil', category:'Pantry', location:'Kitchen', qty:1, unit:'bottles', status:'low', favorite:true},
+  {id:2, name:'Pasta', category:'Pantry', location:'Kitchen', qty:3, unit:'boxes', status:'ok', favorite:true},
+  {id:3, name:'Dish soap', category:'Cleaning', location:'Kitchen', qty:1, unit:'bottles', status:'buy', favorite:false},
+  {id:4, name:'Paper towels', category:'Household', location:'Kitchen', qty:0, unit:'rolls', status:'out', favorite:false},
+  {id:5, name:'Milk', category:'Fridge', location:'Kitchen', qty:2, unit:'units', status:'expiring', favorite:true},
+  {id:6, name:'Eggs', category:'Fridge', location:'Kitchen', qty:6, unit:'units', status:'opened', favorite:false},
+  {id:7, name:'Laundry detergent', category:'Cleaning', location:'Laundry', qty:1, unit:'bottles', status:'low', favorite:false},
+  {id:8, name:'Shampoo', category:'Personal Care', location:'Bathroom', qty:1, unit:'bottles', status:'low', favorite:false},
+  {id:9, name:'Conditioner', category:'Personal Care', location:'Bathroom', qty:2, unit:'bottles', status:'ok', favorite:false},
+  {id:10, name:'Face wash', category:'Beauty', location:'Bathroom', qty:1, unit:'bottles', status:'ok', favorite:true},
+  {id:11, name:'Moisturizer', category:'Beauty', location:'Bathroom', qty:1, unit:'units', status:'low', favorite:false},
+  {id:12, name:'Sunscreen', category:'Personal Care', location:'Bathroom', qty:1, unit:'units', status:'buy', favorite:false},
+  {id:13, name:'Body lotion', category:'Personal Care', location:'Bathroom', qty:2, unit:'bottles', status:'ok', favorite:false},
+  {id:14, name:'Toothpaste', category:'Personal Care', location:'Bathroom', qty:1, unit:'units', status:'low', favorite:false},
+  {id:15, name:'Bandages', category:'Health', location:'Bathroom', qty:2, unit:'boxes', status:'ok', favorite:false},
+  {id:16, name:'Pain reliever', category:'Health', location:'Bathroom', qty:1, unit:'bottles', status:'ok', favorite:false},
+  {id:17, name:'Vitamins', category:'Health', location:'Kitchen', qty:1, unit:'bottles', status:'low', favorite:false},
+  {id:18, name:'Cold medicine', category:'Health', location:'Bathroom', qty:1, unit:'boxes', status:'expiring', favorite:false},
+  {id:19, name:'Contact solution', category:'Health', location:'Bathroom', qty:1, unit:'bottles', status:'buy', favorite:false},
+];
+let nextId = 20;
+
+let shoppingList = [
+  {id:'s1', name:'Orange juice', category:'Fridge', done:false},
+  {id:'s2', name:'Bread', category:'Pantry', done:false},
+  {id:'s3', name:'Trash bags', category:'Household', done:false},
+  {id:'s4', name:'Coffee', category:'Pantry', done:false},
+];
+let nextShopId = 10;
+
+let pendingRemoveId = null;
+
+function navigate(screen) {
+  document.getElementById('lastUpdatedText').textContent =
+          `${formatTime(lastUpdated.time)} · ${lastUpdated.user}`;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + screen).classList.add('active');
+  if(screen === 'home') { renderHome(); }
+  if(screen === 'inventory') { renderInventory(); }
+  if(screen === 'shopping') { renderShopping(); }
+}
+
+function badgeHTML(status) {
+  if(status==='low') return '<span class="badge badge-low">Low</span>';
+  if(status==='out') return '<span class="badge badge-out">Out</span>';
+  if(status==='expiring') return '<span class="badge badge-expiring">Expiring</span>';
+  if(status==='opened') return '<span class="badge badge-opened">Opened</span>';
+  if(status==='buy') return '<span class="badge badge-buy">Buy</span>';
+  return '<span class="badge badge-ok">In stock</span>';
+}
+
+function starHTML() {
+  return `<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1l1.1 2.2 2.4.4-1.7 1.7.4 2.4L5 6.6 2.8 7.7l.4-2.4L1.5 3.6l2.4-.4L5 1z" fill="#BA7517"/></svg>`;
+}
+
+function renderHome() {
+  const total = inventory.length;
+  const low = inventory.filter(i => i.status === 'low' || i.status === 'out').length;
+  document.getElementById('totalCount').textContent = total;
+  document.getElementById('lowCount').textContent = low;
+
+  const favs = inventory.filter(i => i.favorite);
+  const strip = document.getElementById('favsStrip');
+  strip.innerHTML = favs.map(item => `
+    <div class="fav-chip">
+      <div class="fav-icon" style="background:${bgMap[item.category]||'#F1EFE8'};">${iconMap[item.category]||iconMap.Other}</div>
+      <span class="fav-name">${item.name}</span>
+      ${badgeHTML(item.status)}
+    </div>
+  `).join('') || '<div style="font-size:12px;color:var(--muted);padding:10px 0;">No favorites yet. Items purchased repeatedly will appear here.</div>';
+
+  const list = document.getElementById('homeItemsList');
+  list.innerHTML = inventory.map(item => `
+    <div class="item-row">
+      <div class="item-left">
+        <div class="item-icon" style="background:${bgMap[item.category]||'#F1EFE8'};">${iconMap[item.category]||iconMap.Other}</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span class="item-name">${item.name}</span>
+            ${item.favorite ? starHTML() : ''}
+          </div>
+          <div class="item-sub">${item.category} · ${item.qty} ${item.unit}</div>
+        </div>
+      </div>
+      <div class="item-right">${badgeHTML(item.status)}</div>
+    </div>
+  `).join('');
+}
+
+function renderInventory() {
+  const categoryView = document.getElementById('inventoryCategoryView');
+  const itemsView = document.getElementById('inventoryItemsView');
+  const categoryGrid = document.getElementById('categoryGrid');
+  const list = document.getElementById('inventoryList');
+  const title = document.getElementById('inventoryTitle');
+  const q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+
+  if (!selectedInventoryCategory) {
+    title.textContent = 'Inventory';
+    categoryView.style.display = 'block';
+    itemsView.style.display = 'none';
+
+    const categories = [...new Set(inventory.map(i => i.category))];
+
+    categoryGrid.className = 'category-grid';
+    categoryGrid.innerHTML = categories.map(category => {
+      const items = inventory.filter(i => i.category === category);
+      const lowCount = items.filter(i => i.status === 'low' || i.status === 'out').length;
+
+      return `
+        <div class="category-card" onclick="openInventoryCategory('${category.replace(/'/g, "\\'")}')">
+          <div class="category-card-top">
+            <div class="item-icon" style="background:${bgMap[category] || '#F1EFE8'};">
+              ${iconMap[category] || iconMap.Other}
+            </div>
+            ${lowCount ? `<span class="badge badge-low">${lowCount} alert${lowCount > 1 ? 's' : ''}</span>` : ''}
+          </div>
+          <div class="category-card-name">${category}</div>
+          <div class="category-card-count">${items.length} item${items.length !== 1 ? 's' : ''}</div>
+        </div>
+      `;
+    }).join('');
+    return;
+  }
+
+  title.textContent = selectedInventoryCategory;
+  categoryView.style.display = 'none';
+  itemsView.style.display = 'block';
+
+  const filtered = inventory.filter(i =>
+          i.category === selectedInventoryCategory &&
+          (i.name.toLowerCase().includes(q) || i.category.toLowerCase().includes(q))
+  );
+
+  list.innerHTML = filtered.map(item => `
+    <div class="item-row" style="margin-bottom:8px;">
+      <div class="item-left">
+        <div class="item-icon" style="background:${bgMap[item.category] || '#F1EFE8'};">
+          ${iconMap[item.category] || iconMap.Other}
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:4px;">
+            <span class="item-name">${item.name}</span>
+            ${item.favorite ? starHTML() : ''}
+          </div>
+          <div class="item-sub">${item.location} · ${item.qty} ${item.unit}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        ${badgeHTML(item.status)}
+        <div style="width:26px;height:26px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;" onclick="deleteItem(${item.id})">
+          <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+            <path d="M2 2l7 7M9 2l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  `).join('') || '<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">No items found in this category</div>';
+}
+
+function renderShopping() {
+  const list = document.getElementById('shoppingList');
+  const pending = shoppingList.filter(i => !i.done);
+  const done = shoppingList.filter(i => i.done);
+  const renderItem = (item) => `
+    <div class="shop-item ${item.done ? 'done' : ''}" id="shop-${item.id}">
+      <div class="check-box ${item.done ? 'checked' : ''}" onclick="toggleShopItem('${item.id}')">
+        ${item.done ? `<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ''}
+      </div>
+      <div style="flex:1;">
+        <div class="shop-name" style="${item.done?'text-decoration:line-through;':''}">${item.name}</div>
+        <div class="shop-cat">${item.category}</div>
+      </div>
+      <div style="width:26px;height:26px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;" onclick="removeShopItem('${item.id}')">
+        <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 2l7 7M9 2l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  `;
+  list.innerHTML = pending.map(renderItem).join('');
+  if(done.length) {
+    list.innerHTML += `<div style="font-size:12px;color:var(--muted);margin:14px 0 8px;font-weight:500;">Purchased (${done.length})</div>`;
+    list.innerHTML += done.map(renderItem).join('');
+  }
+  if(!shoppingList.length) {
+    list.innerHTML = '<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">Your shopping list is empty</div>';
+  }
+}
+
+function toggleShopItem(id) {
+  const item = shoppingList.find(i => i.id === id);
+  if(!item) return;
+  item.done = !item.done;
+  if(item.done) {
+    const exists = inventory.find(i => i.name.toLowerCase() === item.name.toLowerCase());
+    if(!exists) {
+      inventory.push({ id: nextId++, name: item.name, category: item.category, location: 'Kitchen', qty: 1, unit: 'units', status: 'ok', favorite: false });
+    }
+    showToast(item.name + ' added to inventory');
+  }
+  renderShopping();
+}
+
+function removeShopItem(id) {
+  shoppingList = shoppingList.filter(i => i.id !== id);
+  renderShopping();
+}
+
+function addItem() {
+  const name = document.getElementById('addName').value.trim();
+  if(!name) { showToast('Please enter an item name'); return; }
+  const item = {
+    id: nextId++,
+    name,
+    category: document.getElementById('addCategory').value,
+    location: document.getElementById('addLocation').value,
+    qty: parseInt(document.getElementById('addQty').value) || 0,
+    unit: document.getElementById('addUnit').value,
+    status: document.getElementById('addStatus').value,
+    favorite: false
+  };
+  inventory.push(item);
+  lastUpdated = {
+    user: "Taylor",
+    time: new Date()
+  };
+  document.getElementById('addName').value = '';
+  document.getElementById('addQty').value = '1';
+  showToast(name + ' added to inventory');
+  navigate('home');
+}
+
+function deleteItem(id) {
+  inventory = inventory.filter(i => i.id !== id);
+  renderInventory();
+  renderHome();
+}
+
+function openNotif() {
+  document.getElementById('notifPanel').classList.add('open');
+  const dot = document.getElementById('notifDot');
+  if(dot) dot.style.display = 'none';
+}
+function closeNotif() {
+  document.getElementById('notifPanel').classList.remove('open');
+}
+
+function openAddShopItem() { document.getElementById('addShopSheet').classList.add('open'); }
+function closeAddShopItem() { document.getElementById('addShopSheet').classList.remove('open'); }
+function confirmAddShopItem() {
+  const name = document.getElementById('shopItemName').value.trim();
+  if(!name) return;
+  shoppingList.push({ id: 's' + nextShopId++, name, category: document.getElementById('shopItemCat').value, done: false });
+  document.getElementById('shopItemName').value = '';
+  closeAddShopItem();
+  renderShopping();
+}
+
+function openRemoveMember(id, name) {
+  pendingRemoveId = id;
+  document.getElementById('removeSheetTitle').textContent = 'Remove ' + name + '?';
+  document.getElementById('removeMemberSheet').classList.add('open');
+}
+function closeRemoveMember() {
+  document.getElementById('removeMemberSheet').classList.remove('open');
+  pendingRemoveId = null;
+}
+function confirmRemoveMember() {
+  if(!pendingRemoveId) return;
+  const row = document.querySelector(`[data-id="${pendingRemoveId}"]`);
+  if(row) row.remove();
+  updateMemberCount();
+  closeRemoveMember();
+}
+function closeAddMember() {
+  document.getElementById('addMemberSheet').classList.remove('open');
+  document.getElementById('newMemberName').value = '';
+  document.getElementById('newMemberEmail').value = '';
+}
+function confirmAddMember() {
+  const name = document.getElementById('newMemberName').value.trim();
+  if(!name) return;
+  const initials = name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const palettes = [['#E6F1FB','#0C447C'],['#FBEAF0','#72243E'],['#EEEDFE','#3C3489'],['#EAF3DE','#27500A'],['#FAEEDA','#633806']];
+  const c = palettes[Math.floor(Math.random()*palettes.length)];
+  const id = 'mu' + Date.now();
+  const ml = document.getElementById('membersList');
+  const row = document.createElement('div');
+  row.className = 'member-row'; row.dataset.id = id;
+  row.innerHTML = `
+    <div class="mem-left">
+      <div class="mem-avatar" style="background:${c[0]};color:${c[1]};">${initials}</div>
+      <div><div style="font-size:13px;font-weight:500;color:var(--text);">${name}</div><div style="font-size:11px;color:var(--muted);">Can view &amp; edit</div></div>
+    </div>
+    <div class="remove-btn" onclick="openRemoveMember('${id}','${name}')">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </div>`;
+  ml.appendChild(row);
+  updateMemberCount();
+  closeAddMember();
+  showToast('Invite sent to ' + name);
+}
+function updateMemberCount() {
+  const n = document.getElementById('membersList').children.length;
+  document.getElementById('memberCount').textContent = '(' + n + ')';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function openInventoryCategory(category) {
+  selectedInventoryCategory = category;
+  renderInventory();
+}
+
+function backToCategories() {
+  selectedInventoryCategory = null;
+  const search = document.getElementById('searchInput');
+  if (search) search.value = '';
+  renderInventory();
+}
+
+function formatTime(date) {
+  const now = new Date();
+  const diff = Math.floor((now - date) / 60000); // minutes
+
+  if (diff < 1) return "Just now";
+  if (diff < 60) return diff + " min ago";
+
+  const hours = Math.floor(diff / 60);
+  if (hours < 24) return hours + " hr ago";
+
+  return date.toLocaleDateString();
+}
+
+renderHome();
+renderShopping();
+</script>
+</body>
+</html>

@@ -1,1020 +1,669 @@
-
-Shelfie
-/
-
-main.dart.js
-JS
-
-flutter_bootstrap.js
-43 lines
-JS
-
-flutter_service_worker.js
-32 lines
-JS
-
-flutter.js
-32 lines
-JS
-
-index.html
-47 lines
-HTML
-
-manifest.json
-36 lines
-JSON
-
-version.json
-1 line
-JSON
-I need help designing my app Shelfie which is a home inventory management system.
-Mar 30
-I'd love to help you design Shelfie! Let me ask a few questions to make sure I nail the direction.
-What are you envisioning for Shelfie? Your answers will help me design the right screens and flows!
-Q: What's the primary use case for Shelfie?
-A: Home pantry, groceries, household items.
-Q: Which features are most important to you? (Select all that apply)
-A: Shopping list generation
-Q: What vibe are you going for?
-A: Clean & minimal
-Mar 30
-Claude's response was interrupted
-Users need to be able to access their inventory. On the bottom I want buttons or icons for them to be brought to a home page, a button to add items, a button to bring them to their shopping list, and a button that brings them to a shared users screen where they are able to share their inventory with others, this one does not have to be functional just for appearances right now. On the top I want on the left there to be a menu button, in the middle the shelfie logo, and to the right a notifications bell that when clicked will notifiy the user of notifications of their items running low.
-Mar 30
-V
-Connecting to visualize...
-Here's the Shelfie home screen mockup! Here's what's interactive right now:
-The bell icon in the top right opens a notifications panel showing items that are running low, with a red dot indicator that clears once opened
-The bottom nav has all four tabs — Home, Inventory, Add (raised green button), Shopping, and Shared
-The home screen shows summary stat cards and a recent items list with stock status badges
-A few design choices worth noting: the teal/green accent color ties into the "shelfie" wordmark, the Add button floats above the nav bar for quick access, and low/out-of-stock items use amber and red badges to draw the eye naturally.
-What would you like to design next — the inventory list screen, the add item flow, or the shopping list?
-I like how it's low, out, all that, can you help me design a shared user screen that when clicked brings you to the other screen. On the top it should have your info, your name, a person icon, and the name of your household. I button that allows you to remove and add users. and then underneath it would list the other users that have been added to view and modify your home inventory
-Mar 30
-V
-Connecting to visualize...
-Here's the Shared Users screen! It's fully interactive — here's what you can do:
-The "Add member" button opens a bottom sheet where you can type a name and email — the new member will appear in the list with auto-generated initials and a color
-Each member row has a remove button (the minus icon) that opens a confirmation sheet before removing them, so users don't accidentally delete someone
-The member count next to "Members" updates live as you add and remove people
-The Shared tab in the bottom nav is highlighted in teal to show you're on this screen
-The top card shows the owner's profile (name, person icon, role) and their household name, keeping everything clearly organized. Want to tackle another screen next — the inventory list or the shopping list?
-Also there should be a favorites section on the top. these were the 5 functional requeiremtns we had: Requirement ID 1 (FR1):
-○ Description: The system shall allow users to create and manage a
-digital inventory of food & non-food items stored in their home.
-○ Rationale: Users expressed frustrations about not knowing what items
-they have in their home while shopping.
-○ Fit Criterion: Users can add, edit or remove inventory items in under
-10 seconds per item.
-● Requirement ID 2 (FR2):
-○ Description: The system shall allow users to share household
-inventory information with other family members.
-○ Rationale: Some households have multiple people buying groceries
-which leads to duplicate unwanted purchases.
-○ Fit Criterion: Two users connected to the same household inventory
-will be able to see their synchronized inventory updates within 5
-seconds.
-● Requirement ID 3 (FR3):
-○ Description: The system will incorporate a shopping list section, users
-will be able to immediately add items from list to inventory when
-marked as purchased.
-○ Rationale: Many users still rely on lists to do the majority of shopping.
-○ Fit Criterion: Users will be able to mark an item as purchased and
-moved to inventory with just one click.
-● Requirement ID 4 (FR4):
-○ Description: The system will mark or highlight frequently purchased
-items and categorize them at the top of the inventory.
-○ Rationale: Users often go to the store to buy repeat items and do not
-want to forget them.
-○ Fit Criterion: System will mark as favorite if repeat items are
-purchased within the past 2 months.
-● Requirement ID 5 (FR5):
-○ Description: The system will notify the user when inventory quantities
-are low.
-○ Rationale: Users oftentimes do not know exactly how much of an item
-they have. Oftentimes they decide not to purchase an item, only to
-discover they’re almost out.
-○ Fit Criterion: Users will be notified when item quantity reaches 1 or
-less than 10% depending on item.
-Show more
-Mar 30
-V
-Connecting to visualize...
-Here's the updated home screen with the Favorites section added. A few things worth noting about how it maps to your requirements:
-FR4 is reflected in the favorites row — items auto-tracked from repeat purchases within the past 2 months, with a small amber star on frequently bought items in the recent list too. The subtitle under "Favorites" makes the logic visible to users so they understand why items appear there.
-FR5 shows up in two places — the notification panel (bell icon is still tappable) tags low-stock alerts with a small FR5 label for your own reference, and the badge system (Low / Out / In stock) gives at-a-glance status everywhere.
-The favorites strip is horizontally scrollable so it scales as more items are auto-added over time without cluttering the screen. Want to move on to the shopping list screen or the add-item flow next?
-you updated the code right
-Mar 30
-The mockup is interactive and shows the design, but the actual Flutter project files you uploaded haven't been modified — I only rendered a visual prototype in the chat.
-To update your actual Flutter code, I'd need to work with your Dart source files (like main.dart). You uploaded the compiled web build output (main.dart.js, flutter.js, etc.) which are minified and not editable directly.
-Do you have your Flutter source code (.dart files) available to share? With those I can:
-Add the favorites section to your home screen widget
-Build out the shared users screen
-Wire up the bottom navigation between screens
-If you want, you can zip your lib/ folder and upload it and I'll make the actual code changes.
-no just like ignore flutter and make. something out of html, css and json
-Mar 30
-Got it! Let me build the full app in HTML/CSS/JS — no Flutter needed.
-
-Viewed a file, created a file, read a file
-Viewed a file, created a file, read a file
-Here's the full Shelfie app as a single HTML file — open it in any browser and everything works. Here's a rundown of what's functional:
-Home — stat cards for total items and low count, a scrollable favorites strip (FR4), and the full item list with star indicators and stock badges (FR5).
-Inventory — searchable list of all items, with a delete button on each row (FR1).
-Add item — full form with name, category, location, quantity, unit, and status. Submitting adds it live to the inventory (FR1).
-Shopping list — tap the checkbox on any item and it gets instantly moved to your inventory with a toast confirmation — one tap, done (FR3). You can also add new items with the green + button.
-Shared — your household profile at the top, add/remove members with confirmation sheets (FR2).
-The notification bell shows low-stock alerts across all screens (FR5), and the toast at the bottom confirms every action.
-
-Shelfie
-Code · HTML 
-Okay so I know you have it so it looks like its on a phone, but can you make it so the size of the phone does not fluctuate between screens and button clicks, maybe implement a scrolling feature where needed
-Mar 30
-
-Read the current shelfie.html to update it
-Read the current shelfie.html to update it
-The key fix is: give the phone a fixed height, make every screen exactly fill that fixed space using height: 100%, lock the topbar and bottomnav with flex-shrink: 0, and let only the middle content area scroll. Let me rewrite with that locked layout.
-
-Edited a file, read a file
-Edited a file, read a file
-Fixed! The phone is now locked to exactly 360×720px — it won't grow or shrink no matter what screen you're on or how many items are in a list. The topbar and bottom nav are pinned, and the middle content area scrolls independently when content overflows. Everything else stays identical.
-
-Shelfie
-Code · HTML 
-Can you make the following changes: 1. Make the notification section be able to delete notifications when you want, like add a little X icon to the right to remove a notification. 2. Make the menu button actually work. 3. I want to be able to make edits to already created items. 4. I want to be able to remove a notification. 5. Make the icon for the shopping list a little cart icon instead of the 3 lines. 6. The menu in the top right should be accessible on all screens as well as the notifications button. 7. I want to add a button to the already made items in the inventory such as a shopping cart next to the X, that when pressed would automatically add the item to the shopping list. 8. I want to make it so when an item is added from the shopping list, instead of making a duplicate entry, just update the already created entry if one exist. If not then make a new one for that item.
-Show more
-Apr 8
-
-Read full file to make all changes
-Read full file to make all changes
-Now I have a full picture of the file. I'll rewrite it entirely with all 8 changes applied cleanly.
-
-Created a file, ran a command, read a file
-Created a file, ran a command, read a file
-All 8 changes are in. Here's a summary of what was done:
-Delete notifications — each notification row now has a small ✕ button on the right. Dismissing all shows a "No notifications" empty state.
-Menu button works — the hamburger opens a full slide-in drawer with icons and descriptions for every screen, navigating on tap.
-Edit items — each inventory row now has a pencil icon that opens a pre-filled edit sheet. Save updates the item in place.
-(Same as #1 — covered)
-Cart icon for shopping nav — the three-line icon is replaced with a proper shopping cart SVG across all bottom navbars.
-Menu & bell on all screens — every screen now has both the hamburger menu and notification bell in its top bar.
-Cart button per inventory item — a green cart icon sits next to the edit and delete buttons. Tapping it adds the item to the shopping list (with a duplicate guard).
-No duplicates from shopping list — checking off a purchased item now finds any matching inventory entry and increments its quantity (+1) instead of creating a duplicate. If it was marked "Out", it flips back to "In stock".
-
-Shelfie
-Code · HTML 
-Can you add a feature where it says the date on the item when it was added to the inventory or moved over from the shopping list as well as who added the item to the shopping list. 2. On the menu section, when you click the upper left button, lets. change the stuff on there. instead of home, inventory, add item, shopping list, and shared household, lets change these so its not repetitive. Instead lets add a section for "Manage Categories" which lets you add or remove categories such as Pantry, cleaning, health, etc. Lets add a "Units & Measurements" which lets me customize the dropdown of bottles, boxes, lbs, oz, etc. Lets add a section that lets us "Shared Permissions" which you can change where people that you have shared the inventory with can either view, edit, or just view only, edit only or both. Lets add a "History" section which lets you see what's been added and when, but only keeps track of the previous 30 items, say that at the top too. Lets add a "Favorites" setting section too which lets you manage your settings and change the frequency of when it tracks your favorites, like instead of recent purchases over the past 2 months you can change it to 1 year, 5 months, 2 weeks, 1 month, etc. Finally add a "Privacy" section that will let you Delete all data and removes all shared accounts.
-Show more
-Apr 10
-
-Ran a command, viewed a file
-Ran a command, viewed a file
-Good, I have the full picture. Now I'll build the updated file with all changes.
-
-Ran a command, read a file
-Ran a command, read a file
-All changes are in. Here's what was built:
-Feature 1 — Dates & who added: Every inventory item now shows "Added [date] by [name]" beneath the category/quantity line, visible on both the home screen and inventory screen. Shopping list items show "Added by [name]" in the subline. Items moved from the shopping list carry over the original adder's name.
-Feature 2 — New menu (6 settings sections):
-Manage categories — see all categories as removable chips, add new ones. They instantly appear in all category dropdowns across the app.
-Units & measurements — same chip interface for managing the units dropdown (bottles, boxes, oz, etc.).
-Shared permissions — each household member has three toggle buttons: View only, View & edit, or No access.
-History — scrollable log of the last 30 inventory actions (adds, edits, deletes, shopping list moves). A yellow banner reminds users of the 30-entry cap.
-Favorites settings — seven frequency options (2 weeks → 1 year). Selecting one updates the label on the home screen in real time.
-Privacy — two danger buttons (remove all shared accounts, delete all data), each requires a second confirmation sheet before executing.
-
-Shelfie
-Code · HTML 
-I want you to reimplement the cards you see when you first initially click the "Inventory" button on the bottom, so it shows the categories, then when you click the categories it shows the items inside that category. Change the name of "Manage categories" in the menu to "Manage Categories", change "Units & measurements" to "Users & Measurements", change "Favorite settings" to "Favorite Settings", make the same change to capitalize permissions in "Shared permissions". Add a cancel button to the bottom  of the "Add Item" screen, there's currently no way to back out of this screen if you decide not to add an item. Make it so that when you make a change on the shared permissions screen, it reflects on the Shared tab. currently it does not update it. Make it so you can't delete a category, location, or unit if there currently exist an item that belongs to it.
-Show more
-Apr 10
-
-Read full file to understand current structure
-Read full file to understand current structure
-Good — now I have the full picture. I'll rebuild the file with all the requested changes.
-
-Ran a command, read a file
-Ran a command, read a file
-All changes are in. Here's a summary of everything that was updated:
-Inventory screen — now opens to a category grid. Each card shows the category icon, name, item count, and a "low" badge if any items are running low. Tapping a card drills into that category's items with a search bar and a back arrow to return to the grid.
-Menu labels — all renamed: "Manage Categories", "Units & Measurements", "Shared Permissions", "Favorite Settings".
-Cancel button on Add Item — a grey Cancel button now sits below the green "Add to inventory" button and takes you back to Home.
-Shared Permissions → live Shared tab sync — when you change a permission in the settings panel, the Shared tab updates immediately. The subtitle under each member's name (View only / Can view & edit / No access) reflects the current permission in real time.
-Locked categories and units — if a category or unit is currently used by any item in inventory, it shows a 🔒 instead of ×. Clicking it shows a toast explaining it's in use. Once all items using it are deleted, it becomes removable again.
-
-Shelfie
-Code · HTML 
-We need to have a way to add, delete and edit the Favorites section. 2. On the Shopping List screen, take away the green plus button in the upper right corner, and place it to the right of where it says Shopping List and have it say "Add Item +".
-5:37 PM
-
-Viewed 2 files
-Viewed 2 files
-Good, I have what I need. I'll make the two targeted changes now — keeping everything else intact.
-
-Remove green + button from shopping topbar
-Remove green + button from shopping topbar
-Now I need to close the content div properly since the shopping list content structure changed slightly:
-
-Fix the shopping list content div - replace old page-title div and list div
-Fix the shopping list content div - replace old page-title div and list div
-Now update the favorites section — add an edit/manage button in the header and add a sheet + JS for managing favorites:
-
-Add manage button to favorites section header
-Add manage button to favorites section header
-Now add the Manage Favorites overlay and Add Favorite sheet right before the closing </div><!-- .phone -->:
-
-Add manage favorites overlay and add favorite sheet before closing phone div
-Add manage favorites overlay and add favorite sheet before closing phone div
-Now update the JS — update renderHome favorites chips to include edit/delete buttons, and add all the manage favorites functions:
-
-Edited a file, read a file
-Edited a file, read a file
-Both changes are in. Here's what was updated:
-Favorites management — the Favorites section header now has a small pencil icon next to the frequency label. Clicking it opens a full Manage Favorites panel showing all your current favorites with edit and delete buttons. From that panel you can also tap the green "+ Add" button in the top right to pick any non-favorite item from your inventory and pin it. The edit button on each favorite lets you swap it out for a different inventory item. Each favorite chip on the home screen also has inline mini edit/remove buttons directly on the card itself for quick access without going into the panel.
-Shopping list button — the green + icon in the top bar is gone. In its place, right next to the "Shopping list" title, is an inline "Add Item +" button in the same green style that opens the same add sheet as before.
-
-Shelfie
-Code · HTML 
-For the favorites section, instead of having an edit and delete button on each one, let’s have a button to the right of Favorites on the homepage that says “Manage Favorites”
-Instead of having the name, the amount, when its added, and by who, just initially display the icon, items name, and the amount, when clicked, it’ll bring up a small overlay with all the information, as well as who added the item into the inventory, when it was added,
-On the button icon on the shopping page where it says “Add Item +” change it to “+ Add Item”.
-On the Home Screen, instead of having an “All Items” section that is redundant, instead include a “Recent Actions” section, which will display the 10 items that have been added, modified, or deleted from the inventory.
-On the Shopping List screen. Have items the user has added to the stop of the shopping list, then have a break with a section//header that says Recommended which displays items that are either low or out of stock.
-Show more
-5:57 PM
-
-Viewed 2 files
-Viewed 2 files
-Now I have the full picture. I'll make all 5 targeted changes:
-
-Edited 3 files
-Edited 3 files
-Now add the item detail overlay HTML (before closing phone div) and add the item detail sheet CSS:
-
-Add item detail overlay HTML and CSS for it
-Add item detail overlay HTML and CSS for it
-Now update the renderHome JS function and renderShopping, and add the openItemDetail function:
-
-Rewrite renderHome - clean fav chips, Recent Actions section, and update renderShopping with Recommended section
-Rewrite renderHome - clean fav chips, Recent Actions section, and update renderShopping with Recommended section
-Now update renderShopping to add the Recommended section and update item rows to show only icon/name/qty:
-
-Update renderShopping with user items first then Recommended section, and update item rows to show only icon/name/qty
-Update renderShopping with user items first then Recommended section, and update item rows to show only icon/name/qty
-Now add the addRecommendedToList helper right after the shopping actions block, and also update renderCatItems to use click-for-detail on item rows:
-
-Add addRecommendedToList helper after removeShopItem
-Add addRecommendedToList helper after removeShopItem
-Now update renderCatItems so item rows show only icon/name/qty and are clickable for detail:
-
-Edited a file, read a file
-Edited a file, read a file
-All 5 changes are in. Here's a rundown of what was updated:
-1. Favorites management — the inline edit/delete buttons on each chip are gone. Instead there's a clean "Manage Favorites" button to the right of the section title, which opens the full management panel where you can add, edit, and remove favorites.
-2. Item rows — compact with tap-for-detail — inventory item rows now show just the icon, item name, and quantity. Tapping anywhere on a row opens a detail sheet at the bottom showing category, location, full quantity, date added, and who added it.
-3. Shopping button — the label is now "+ Add Item" (plus sign first).
-4. Recent Actions — the "All items" section is replaced with "Recent actions", which shows a live feed of the last 10 history entries (adds, edits, deletes, shopping list moves) with timestamps and the user who made each change.
-5. Recommended section — the shopping list now shows your manually added items at the top, then a divider labeled "Recommended", followed by any inventory items currently marked Low or Out that aren't already on your list. Each recommended item has a "+ Add" button to pull it onto your list in one tap. Once added, it moves up into the main list and disappears from Recommended.
-
-Shelfie
-Code · HTML 
-Make it so there is a Star to the left of the name of the item, make it an outline initially, and if it is a favorite, it'll be yellow. The user should be able to click the star and add items to the favorites
-6:03 PM
-
-Read the renderCatItems and renderHome functions to understand current item row structure
-Read the renderCatItems and renderHome functions to understand current item row structure
-I have a clear picture now. I need to:
-Replace the non-interactive starHTML() with an interactive starBtn(id, isFav) that renders a clickable outlined/filled star
-Update renderCatItems and renderHome item rows to use it
-Add a toggleFavorite(id) function
-
-Replace static starHTML with interactive starBtn and add toggleFavorite function
-Replace static starHTML with interactive starBtn and add toggleFavorite function
-Now update renderCatItems to put the star to the left of the name:
-
-Update renderCatItems to show interactive star to the left of item name
-Update renderCatItems to show interactive star to the left of item name
-Now update renderHome to also show interactive stars on the fav chips and update the detail sheet to show a clickable star:
-
-Update renderHome fav chips to show interactive star, and update detail sheet star
-Update renderHome fav chips to show interactive star, and update detail sheet star
-Now update openItemDetail to show a clickable star in the detail overlay:
-
-Update openItemDetail to show interactive star and update detail after toggle
-Update openItemDetail to show interactive star and update detail after toggle
-Also update toggleFavorite so it doesn't call renderHome redundantly when triggered from the detail sheet:
-
-Edited a file, read a file
-Edited a file, read a file
-Done! Here's how the stars work now:
-Every item row in the inventory now shows a star to the left of the item name. It renders as an outlined grey star by default, and fills solid amber/gold if the item is already a favorite. Clicking it instantly toggles the favorite state — a toast confirms the change, and both the inventory list and the home screen Favorites strip update live.
-The star also appears in the item detail overlay when you tap a row to get more info — clicking it there works the same way, and the detail sheet refreshes to reflect the new state without closing.
-
-Shelfie
-Code · HTML 
-Make the star a little bigger, and have the name and quantity be aligned together,
-6:19 PM
-Small targeted fixes — making the star larger and aligning name + qty on the same line.
-
-Edited 2 files, read a file
-Edited 2 files, read a file
-Done — the star is now 20px, and the item name and quantity sit on the same line separated by a small gap.
-
-Shelfie
-Code · HTML 
-actually put it back to how it was, but instead of the star being to the left, put it in a button to the right next to the shopping cart.
-6:20 PM
-
-Edited 2 files
-Edited 2 files
-Now make the star inside the button smaller so it fits the 26px row-btn:
-
-Make star 14px to fit inside the row-btn, keep the onclick on the outer div
-Make star 14px to fit inside the row-btn, keep the onclick on the outer div
-Also update toggleFavoriteAndRefreshDetail in the detail sheet — it was using the old inline onclick on the SVG, so update openItemDetail to use a wrapper div instead:
-
-Edited a file, read a file
-Edited a file, read a file
-Done! The item rows are back to the original layout — name on its own line, quantity below. The star now lives in a button on the right side of the row, between the cart and edit buttons. It shows as an outlined star when not a favorite, fills solid amber when it is, and the button background subtly highlights amber too. Clicking it toggles the favorite state just like before, and it also appears in the item detail sheet.
-
-Shelfie
-Code · HTML 
-
-
-
-
-Claude is AI and can make mistakes. Please double-check responses.
-Shelfie · HTML
-Copy
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shelfie</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
-<style>
-:root{--green:#1D9E75;--green-light:#E1F5EE;--green-dark:#0F6E56;--amber:#BA7517;--amber-light:#FAEEDA;--red:#E24B4A;--red-light:#FCEBEB;--red-dark:#791F1F;--bg:#f5f4f0;--surface:#fff;--border:rgba(0,0,0,0.08);--text:#1a1a18;--muted:#888780;--radius:14px;--radius-sm:8px;}
-*{box-sizing:border-box;margin:0;padding:0;}html,body{height:100%;}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);display:flex;justify-content:center;align-items:center;min-height:100vh;padding:24px 16px;}
-.phone{width:360px;height:720px;background:var(--bg);border-radius:44px;border:6px solid #d0cec8;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.12);flex-shrink:0;}
-.screen{display:none;flex-direction:column;height:100%;}.screen.active{display:flex;}
-.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-.logo{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);}.logo span{color:var(--green);}
-.icon-btn{width:36px;height:36px;border-radius:var(--radius-sm);background:#f5f4f0;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;}
-.notif-dot{width:8px;height:8px;background:var(--red);border-radius:50%;position:absolute;top:5px;right:5px;border:1.5px solid white;}
-.content{flex:1;overflow-y:auto;padding:16px;background:var(--bg);scrollbar-width:none;}.content::-webkit-scrollbar{display:none;}
-.bottomnav{background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:10px 0 20px;flex-shrink:0;}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1;}.nav-label{font-size:10px;color:var(--muted);}.nav-label.active{color:var(--green);}
-.fab{width:48px;height:48px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin-top:-20px;border:3px solid white;cursor:pointer;}
-.card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px;}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
-.stat-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px;}
-.stat-num{font-size:26px;font-weight:500;color:var(--text);}.stat-label{font-size:11px;color:var(--muted);margin-top:2px;}
-.badge{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;white-space:nowrap;}
-.badge-ok{background:var(--green-light);color:var(--green-dark);}.badge-low{background:var(--amber-light);color:var(--amber);}.badge-out{background:var(--red-light);color:var(--red-dark);}
-.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
-.sec-title{font-size:14px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px;}.sec-sub{font-size:11px;color:var(--muted);}
-.favs-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none;}.favs-scroll::-webkit-scrollbar{display:none;}
-.fav-chip{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:74px;flex-shrink:0;}
-.fav-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;}.fav-name{font-size:11px;font-weight:500;color:var(--text);text-align:center;}
-.item-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-.item-left{display:flex;align-items:center;gap:10px;}.item-icon{width:34px;height:34px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;}
-.item-name{font-size:13px;font-weight:500;color:var(--text);}.item-sub{font-size:11px;color:var(--muted);margin-top:1px;}
-.item-right{display:flex;align-items:center;gap:5px;}
-.row-btn{width:26px;height:26px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
-.page-greeting{font-size:12px;color:var(--muted);margin-bottom:2px;}
-.page-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);margin-bottom:16px;}
-/* CATEGORY GRID (inventory screen) */
-.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.cat-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px 14px 12px;cursor:pointer;transition:border-color 0.15s;}
-.cat-card:active{border-color:var(--green);}
-.cat-card-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
-.cat-card-name{font-size:13px;font-weight:500;color:var(--text);}
-.cat-card-count{font-size:11px;color:var(--muted);margin-top:2px;}
-/* CATEGORY ITEMS SUB-VIEW */
-.subview-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
-.subview-back{background:none;border:none;cursor:pointer;display:flex;align-items:center;padding:4px;}
-.subview-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);}
-/* OVERLAYS */
-.overlay{display:none;position:absolute;top:0;left:0;width:100%;height:100%;z-index:40;}.overlay.open{display:flex;}
-.notif-panel{flex-direction:column;background:var(--surface);}
-.notif-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-.notif-head-title{font-size:15px;font-weight:500;color:var(--text);}
-.close-btn{background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);line-height:1;}
-.notif-scroll{flex:1;overflow-y:auto;scrollbar-width:none;}.notif-scroll::-webkit-scrollbar{display:none;}
-.notif-item{padding:13px 20px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;}
-.n-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}
-.n-text{font-size:13px;color:var(--text);line-height:1.5;}.n-sub{font-size:11px;color:var(--muted);margin-top:2px;}
-.n-del{width:24px;height:24px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;margin-left:auto;}
-.menu-drawer{flex-direction:column;background:var(--surface);}
-.menu-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-.menu-head-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);}
-.menu-body{flex:1;overflow-y:auto;scrollbar-width:none;}.menu-body::-webkit-scrollbar{display:none;}
-.menu-item{display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;border-bottom:1px solid var(--border);}
-.menu-item:active{background:var(--bg);}
-.menu-icon{width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.menu-item-label{font-size:14px;font-weight:500;color:var(--text);}.menu-item-sub{font-size:11px;color:var(--muted);margin-top:2px;}
-.settings-panel{flex-direction:column;background:var(--surface);}
-.settings-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;}
-.back-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;}
-.settings-title{font-size:16px;font-weight:500;color:var(--text);}
-.settings-body{flex:1;overflow-y:auto;padding:16px;scrollbar-width:none;}.settings-body::-webkit-scrollbar{display:none;}
-.tag-chip{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text);margin:3px;}
-.tag-chip .del{cursor:pointer;color:var(--muted);font-size:14px;line-height:1;}
-.tag-chip .del.locked{cursor:not-allowed;color:#d0cec8;}
-.chip-input-row{display:flex;gap:8px;margin-top:8px;}
-.chip-input{flex:1;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;}
-.chip-input:focus{border-color:var(--green);}
-.add-chip-btn{padding:8px 14px;background:var(--green);border:none;border-radius:var(--radius-sm);font-size:12px;font-weight:500;color:white;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;}
-.perm-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;}
-.perm-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px;}
-.perm-btns{display:flex;gap:6px;}
-.perm-btn{flex:1;padding:6px 4px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);font-size:11px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;}
-.perm-btn.active{background:var(--green-light);border-color:var(--green);color:var(--green-dark);font-weight:500;}
-.history-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;}
-.history-action{font-size:13px;font-weight:500;color:var(--text);}.history-meta{font-size:11px;color:var(--muted);margin-top:3px;}
-.freq-btn{display:block;width:100%;padding:11px 14px;text-align:left;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:8px;}
-.freq-btn.active{background:var(--green-light);border-color:var(--green);color:var(--green-dark);font-weight:500;}
-.danger-btn{width:100%;padding:13px;background:var(--red-light);border:1px solid rgba(226,75,74,0.2);border-radius:var(--radius);font-size:14px;font-weight:500;color:var(--red-dark);font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:10px;}
-.sheet-bg{background:rgba(0,0,0,0.3);align-items:flex-end;}
-.sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;padding:20px 16px 28px;}
-.sheet-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px;}.sheet-sub{font-size:12px;color:var(--muted);margin-bottom:16px;}
-.sheet input,.sheet select{width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;margin-bottom:10px;outline:none;}
-.sheet input:focus,.sheet select:focus{border-color:var(--green);}
-.sheet-actions{display:flex;gap:8px;}.sheet-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.btn-cancel{flex:1;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);font-size:13px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;}
-.btn-confirm{flex:1;padding:10px;border-radius:var(--radius-sm);border:none;background:var(--green);font-size:13px;font-weight:500;color:white;cursor:pointer;font-family:'DM Sans',sans-serif;}
-.shop-item{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;}
-.shop-item.done{opacity:0.45;}
-.check-box{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
-.check-box.checked{background:var(--green);border-color:var(--green);}
-.shop-name{font-size:13px;font-weight:500;color:var(--text);}.shop-cat{font-size:11px;color:var(--muted);}
-.my-card{margin-bottom:16px;}
-.my-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
-.avatar-lg{width:46px;height:46px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.household-row{display:flex;align-items:center;gap:6px;padding-top:10px;border-top:1px solid var(--border);}
-.member-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-.mem-left{display:flex;align-items:center;gap:10px;}
-.mem-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;}
-.remove-btn{width:28px;height:28px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;}
-.btn-add-member{display:flex;align-items:center;gap:5px;background:var(--green);border:none;border-radius:var(--radius-sm);padding:7px 12px;cursor:pointer;font-size:12px;font-weight:500;color:white;font-family:'DM Sans',sans-serif;}
-.add-form{display:flex;flex-direction:column;gap:14px;}
-.form-group{display:flex;flex-direction:column;gap:6px;}
-.form-label{font-size:12px;font-weight:500;color:var(--muted);}
-.form-input{width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;}
-.form-input:focus{border-color:var(--green);}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.btn-submit{width:100%;padding:13px;background:var(--green);border:none;border-radius:var(--radius);font-size:14px;font-weight:500;color:white;font-family:'DM Sans',sans-serif;cursor:pointer;}
-.btn-back{width:100%;padding:13px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);font-size:14px;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;}
-.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:white;font-size:12px;padding:8px 16px;border-radius:20px;z-index:200;opacity:0;transition:opacity 0.3s;white-space:nowrap;pointer-events:none;}
-.toast.show{opacity:1;}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shelfie</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#1D9E75;--green-light:#E1F5EE;--green-dark:#0F6E56;--amber:#BA7517;--amber-light:#FAEEDA;--red:#E24B4A;--red-light:#FCEBEB;--red-dark:#791F1F;--bg:#f5f4f0;--surface:#fff;--border:rgba(0,0,0,0.08);--text:#1a1a18;--muted:#888780;--radius:14px;--radius-sm:8px;}
+    *{box-sizing:border-box;margin:0;padding:0;}html,body{height:100%;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);display:flex;justify-content:center;align-items:center;min-height:100vh;padding:24px 16px;}
+    .phone{width:360px;height:720px;background:var(--bg);border-radius:44px;border:6px solid #d0cec8;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.12);flex-shrink:0;}
+    .screen{display:none;flex-direction:column;height:100%;}.screen.active{display:flex;}
+    .topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .logo{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);}.logo span{color:var(--green);}
+    .icon-btn{width:36px;height:36px;border-radius:var(--radius-sm);background:#f5f4f0;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;}
+    .notif-dot{width:8px;height:8px;background:var(--red);border-radius:50%;position:absolute;top:5px;right:5px;border:1.5px solid white;}
+    .content{flex:1;overflow-y:auto;padding:16px;background:var(--bg);scrollbar-width:none;}.content::-webkit-scrollbar{display:none;}
+    .bottomnav{background:var(--surface);border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-around;padding:10px 0 20px;flex-shrink:0;}
+    .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1;}.nav-label{font-size:10px;color:var(--muted);}.nav-label.active{color:var(--green);}
+    .fab{width:48px;height:48px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin-top:-20px;border:3px solid white;cursor:pointer;}
+    .card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px;}
+    .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+    .stat-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px;}
+    .stat-num{font-size:26px;font-weight:500;color:var(--text);}.stat-label{font-size:11px;color:var(--muted);margin-top:2px;}
+    .badge{font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;white-space:nowrap;}
+    .badge-ok{background:var(--green-light);color:var(--green-dark);}.badge-low{background:var(--amber-light);color:var(--amber);}.badge-out{background:var(--red-light);color:var(--red-dark);}
+    .sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+    .sec-title{font-size:14px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:6px;}.sec-sub{font-size:11px;color:var(--muted);}
+    .favs-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;scrollbar-width:none;}.favs-scroll::-webkit-scrollbar{display:none;}
+    .fav-chip{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:74px;flex-shrink:0;}
+    .fav-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;}.fav-name{font-size:11px;font-weight:500;color:var(--text);text-align:center;}
+    .item-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+    .item-left{display:flex;align-items:center;gap:10px;}.item-icon{width:34px;height:34px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;}
+    .item-name{font-size:13px;font-weight:500;color:var(--text);}.item-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+    .item-right{display:flex;align-items:center;gap:5px;}
+    .row-btn{width:26px;height:26px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+    .page-greeting{font-size:12px;color:var(--muted);margin-bottom:2px;}
+    .page-title{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);margin-bottom:16px;}
+    /* CATEGORY GRID (inventory screen) */
+    .cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .cat-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:14px 14px 12px;cursor:pointer;transition:border-color 0.15s;}
+    .cat-card:active{border-color:var(--green);}
+    .cat-card-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:8px;}
+    .cat-card-name{font-size:13px;font-weight:500;color:var(--text);}
+    .cat-card-count{font-size:11px;color:var(--muted);margin-top:2px;}
+    /* CATEGORY ITEMS SUB-VIEW */
+    .subview-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+    .subview-back{background:none;border:none;cursor:pointer;display:flex;align-items:center;padding:4px;}
+    .subview-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);}
+    /* OVERLAYS */
+    .overlay{display:none;position:absolute;top:0;left:0;width:100%;height:100%;z-index:40;}.overlay.open{display:flex;}
+    .notif-panel{flex-direction:column;background:var(--surface);}
+    .notif-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .notif-head-title{font-size:15px;font-weight:500;color:var(--text);}
+    .close-btn{background:none;border:none;font-size:18px;cursor:pointer;color:var(--muted);line-height:1;}
+    .notif-scroll{flex:1;overflow-y:auto;scrollbar-width:none;}.notif-scroll::-webkit-scrollbar{display:none;}
+    .notif-item{padding:13px 20px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;}
+    .n-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+    .n-text{font-size:13px;color:var(--text);line-height:1.5;}.n-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+    .n-del{width:24px;height:24px;border-radius:6px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;margin-left:auto;}
+    .menu-drawer{flex-direction:column;background:var(--surface);}
+    .menu-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+    .menu-head-title{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);}
+    .menu-body{flex:1;overflow-y:auto;scrollbar-width:none;}.menu-body::-webkit-scrollbar{display:none;}
+    .menu-item{display:flex;align-items:center;gap:14px;padding:14px 20px;cursor:pointer;border-bottom:1px solid var(--border);}
+    .menu-item:active{background:var(--bg);}
+    .menu-icon{width:36px;height:36px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .menu-item-label{font-size:14px;font-weight:500;color:var(--text);}.menu-item-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+    .settings-panel{flex-direction:column;background:var(--surface);}
+    .settings-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;}
+    .back-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;}
+    .settings-title{font-size:16px;font-weight:500;color:var(--text);}
+    .settings-body{flex:1;overflow-y:auto;padding:16px;scrollbar-width:none;}.settings-body::-webkit-scrollbar{display:none;}
+    .tag-chip{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:12px;color:var(--text);margin:3px;}
+    .tag-chip .del{cursor:pointer;color:var(--muted);font-size:14px;line-height:1;}
+    .tag-chip .del.locked{cursor:not-allowed;color:#d0cec8;}
+    .chip-input-row{display:flex;gap:8px;margin-top:8px;}
+    .chip-input{flex:1;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;}
+    .chip-input:focus{border-color:var(--green);}
+    .add-chip-btn{padding:8px 14px;background:var(--green);border:none;border-radius:var(--radius-sm);font-size:12px;font-weight:500;color:white;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;}
+    .perm-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;}
+    .perm-name{font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px;}
+    .perm-btns{display:flex;gap:6px;}
+    .perm-btn{flex:1;padding:6px 4px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);font-size:11px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;text-align:center;}
+    .perm-btn.active{background:var(--green-light);border-color:var(--green);color:var(--green-dark);font-weight:500;}
+    .history-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:12px 14px;margin-bottom:8px;}
+    .history-action{font-size:13px;font-weight:500;color:var(--text);}.history-meta{font-size:11px;color:var(--muted);margin-top:3px;}
+    .freq-btn{display:block;width:100%;padding:11px 14px;text-align:left;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:8px;}
+    .freq-btn.active{background:var(--green-light);border-color:var(--green);color:var(--green-dark);font-weight:500;}
+    .danger-btn{width:100%;padding:13px;background:var(--red-light);border:1px solid rgba(226,75,74,0.2);border-radius:var(--radius);font-size:14px;font-weight:500;color:var(--red-dark);font-family:'DM Sans',sans-serif;cursor:pointer;margin-bottom:10px;}
+    .sheet-bg{background:rgba(0,0,0,0.3);align-items:flex-end;}
+    .sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;padding:20px 16px 28px;}
+    .sheet-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px;}.sheet-sub{font-size:12px;color:var(--muted);margin-bottom:16px;}
+    .sheet input,.sheet select{width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;margin-bottom:10px;outline:none;}
+    .sheet input:focus,.sheet select:focus{border-color:var(--green);}
+    .sheet-actions{display:flex;gap:8px;}.sheet-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+    .btn-cancel{flex:1;padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);font-size:13px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;}
+    .btn-confirm{flex:1;padding:10px;border-radius:var(--radius-sm);border:none;background:var(--green);font-size:13px;font-weight:500;color:white;cursor:pointer;font-family:'DM Sans',sans-serif;}
+    .shop-item{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+    .shop-item.done{opacity:0.45;}
+    .check-box{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+    .check-box.checked{background:var(--green);border-color:var(--green);}
+    .shop-name{font-size:13px;font-weight:500;color:var(--text);}.shop-cat{font-size:11px;color:var(--muted);}
+    .my-card{margin-bottom:16px;}
+    .my-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+    .avatar-lg{width:46px;height:46px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .household-row{display:flex;align-items:center;gap:6px;padding-top:10px;border-top:1px solid var(--border);}
+    .member-row{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:10px 12px;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+    .mem-left{display:flex;align-items:center;gap:10px;}
+    .mem-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;}
+    .remove-btn{width:28px;height:28px;border-radius:var(--radius-sm);background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+    .btn-add-member{display:flex;align-items:center;gap:5px;background:var(--green);border:none;border-radius:var(--radius-sm);padding:7px 12px;cursor:pointer;font-size:12px;font-weight:500;color:white;font-family:'DM Sans',sans-serif;}
+    .add-form{display:flex;flex-direction:column;gap:14px;}
+    .form-group{display:flex;flex-direction:column;gap:6px;}
+    .form-label{font-size:12px;font-weight:500;color:var(--muted);}
+    .form-input{width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;}
+    .form-input:focus{border-color:var(--green);}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .btn-submit{width:100%;padding:13px;background:var(--green);border:none;border-radius:var(--radius);font-size:14px;font-weight:500;color:white;font-family:'DM Sans',sans-serif;cursor:pointer;}
+    .btn-back{width:100%;padding:13px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);font-size:14px;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;}
+    .toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:var(--text);color:white;font-size:12px;padding:8px 16px;border-radius:20px;z-index:200;opacity:0;transition:opacity 0.3s;white-space:nowrap;pointer-events:none;}
+    .toast.show{opacity:1;}
+  </style>
 </head>
 <body>
 <div class="phone" id="app">
-<div class="toast" id="toast"></div>
- 
-<!-- NOTIFICATION PANEL -->
-<div class="overlay notif-panel" id="notifPanel">
-  <div class="notif-head"><span class="notif-head-title">Notifications</span><button class="close-btn" onclick="closeNotif()">✕</button></div>
-  <div class="notif-scroll" id="notifList">
-    <div class="notif-item" id="n0"><div class="n-dot" style="background:var(--red);"></div><div style="flex:1;"><div class="n-text">Olive oil is running low</div><div class="n-sub">Pantry · 1 unit remaining</div></div><div class="n-del" onclick="deleteNotif('n0')"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg></div></div>
-    <div class="notif-item" id="n1"><div class="n-dot" style="background:var(--red);"></div><div style="flex:1;"><div class="n-text">Paper towels almost out</div><div class="n-sub">Household · 2 rolls left</div></div><div class="n-del" onclick="deleteNotif('n1')"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg></div></div>
-    <div class="notif-item" id="n2"><div class="n-dot" style="background:#EF9F27;"></div><div style="flex:1;"><div class="n-text">Milk expires in 2 days</div><div class="n-sub">Fridge · Check before use</div></div><div class="n-del" onclick="deleteNotif('n2')"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg></div></div>
-    <div class="notif-item" id="n3"><div class="n-dot" style="background:var(--red);"></div><div style="flex:1;"><div class="n-text">Dish soap running low</div><div class="n-sub">Cleaning · 1 bottle left</div></div><div class="n-del" onclick="deleteNotif('n3')"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg></div></div>
-  </div>
-</div>
- 
-<!-- MENU DRAWER -->
-<div class="overlay menu-drawer" id="menuDrawer">
-  <div class="menu-head"><span class="menu-head-title">shelf<span style="color:var(--green);">ie</span></span><button class="close-btn" onclick="closeMenu()">✕</button></div>
-  <div class="menu-body">
-    <div class="menu-item" onclick="closeMenu();openSettings('categories')">
-      <div class="menu-icon" style="background:#E6F1FB;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.2" stroke="#185FA5" stroke-width="1.3"/><rect x="10" y="2" width="6" height="6" rx="1.2" stroke="#185FA5" stroke-width="1.3"/><rect x="2" y="10" width="6" height="6" rx="1.2" stroke="#185FA5" stroke-width="1.3"/><rect x="10" y="10" width="6" height="6" rx="1.2" stroke="#185FA5" stroke-width="1.3"/></svg></div>
-      <div><div class="menu-item-label">Manage Categories</div><div class="menu-item-sub">Add or remove item categories</div></div>
-    </div>
-    <div class="menu-item" onclick="closeMenu();openSettings('units')">
-      <div class="menu-icon" style="background:var(--amber-light);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5 14V4M5 4l3 3M5 4l-3 3" stroke="#BA7517" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 4v10M13 14l3-3M13 14l-3-3" stroke="#BA7517" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><div class="menu-item-label">Units & Measurements</div><div class="menu-item-sub">Customize quantity units</div></div>
-    </div>
-    <div class="menu-item" onclick="closeMenu();openSettings('permissions')">
-      <div class="menu-icon" style="background:#EEEDFE;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="6" cy="6" r="3" stroke="#534AB7" stroke-width="1.3"/><path d="M1 16c0-3 2.2-5 5-5M11 10h6M14 7v6" stroke="#534AB7" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div><div class="menu-item-label">Shared Permissions</div><div class="menu-item-sub">Control what members can do</div></div>
-    </div>
-    <div class="menu-item" onclick="closeMenu();openSettings('history')">
-      <div class="menu-icon" style="background:var(--green-light);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#0F6E56" stroke-width="1.3"/><path d="M9 5v4l2.5 2.5" stroke="#0F6E56" stroke-width="1.3" stroke-linecap="round"/></svg></div>
-      <div><div class="menu-item-label">History</div><div class="menu-item-sub">Last 30 inventory changes</div></div>
-    </div>
-    <div class="menu-item" onclick="closeMenu();openSettings('favorites')">
-      <div class="menu-icon" style="background:#FAEEDA;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 3.6 4 .6-2.9 2.8.7 4L9 11l-3.6 1.9.7-4L3.2 6.2l4-.6L9 2z" stroke="#BA7517" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg></div>
-      <div><div class="menu-item-label">Favorite Settings</div><div class="menu-item-sub">Change tracking frequency</div></div>
-    </div>
-    <div class="menu-item" onclick="closeMenu();openSettings('privacy')">
-      <div class="menu-icon" style="background:var(--red-light);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L3 5v5c0 3.5 2.5 6.5 6 7.5 3.5-1 6-4 6-7.5V5L9 2z" stroke="#791F1F" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg></div>
-      <div><div class="menu-item-label">Privacy</div><div class="menu-item-sub">Delete data & shared accounts</div></div>
+  <div class="toast" id="toast"></div>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="overlay notif-panel" id="notifPanel">
+    <div class="notif-head"><span class="notif-head-title">Notifications</span><button class="close-btn" onclick="closeNotif()">✕</button></div>
+    <div class="notif-scroll" id="notifList">
+      <div class="notif-item" id="n0"><div class="n-dot" style="background:var(--red);"></div><div style="flex:1;"><div class="n-text">Olive oil is running low</div><div class="n-sub">Pantry · 1 unit remaining</div></div><div class="n-del" onclick="deleteNotif('n0')"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg></div></div>
+      <div class="notif-item" id="n1"><div class="n-dot" style="background:var(--red);"></div><div style="flex:1;"><div class="n-text">Paper towels almost out</div><div class="n-sub">Household · 2 rolls left</div></div><div class="n-del" onclick="deleteNotif('n1')"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg></div></div>
+      <div class="notif-item" id="n2"><div class="n-dot" style="background:#EF9F27;"></div><div style="flex:1;"><div class="n-text">Milk expires in 2 days</div><div class="n-sub">Fridge · Check before use</div></div><div class="n-del" onclick="deleteNotif('n2')"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg></div></div>
+      <div class="notif-item" id="n3"><div class="n-dot" style="background:var(--red);"></div><div style="flex:1;"><div class="n-text">Dish soap running low</div><div class="n-sub">Cleaning · 1 bottle left</div></div><div class="n-del" onclick="deleteNotif('n3')"><svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg></div></div>
     </div>
   </div>
-</div>
- 
-<!-- SETTINGS: CATEGORIES -->
-<div class="overlay settings-panel" id="settings-categories">
-  <div class="settings-head"><button class="back-btn" onclick="closeSettings('categories')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Manage Categories</span></div>
-  <div class="settings-body">
-    <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Categories in use by an existing item cannot be removed.</div>
-    <div id="categoryChips" style="display:flex;flex-wrap:wrap;"></div>
-    <div class="chip-input-row"><input class="chip-input" id="newCategoryInput" placeholder="New category name" onkeydown="if(event.key==='Enter')addCategory()"><button class="add-chip-btn" onclick="addCategory()">Add</button></div>
-  </div>
-</div>
- 
-<!-- SETTINGS: UNITS -->
-<div class="overlay settings-panel" id="settings-units">
-  <div class="settings-head"><button class="back-btn" onclick="closeSettings('units')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Units & Measurements</span></div>
-  <div class="settings-body">
-    <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Units in use by an existing item cannot be removed.</div>
-    <div id="unitChips" style="display:flex;flex-wrap:wrap;"></div>
-    <div class="chip-input-row"><input class="chip-input" id="newUnitInput" placeholder="New unit (e.g. gallons)" onkeydown="if(event.key==='Enter')addUnit()"><button class="add-chip-btn" onclick="addUnit()">Add</button></div>
-  </div>
-</div>
- 
-<!-- SETTINGS: PERMISSIONS -->
-<div class="overlay settings-panel" id="settings-permissions">
-  <div class="settings-head"><button class="back-btn" onclick="closeSettings('permissions')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Shared Permissions</span></div>
-  <div class="settings-body">
-    <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Changes update the Shared tab immediately.</div>
-    <div id="permissionsList"></div>
-  </div>
-</div>
- 
-<!-- SETTINGS: HISTORY -->
-<div class="overlay settings-panel" id="settings-history">
-  <div class="settings-head"><button class="back-btn" onclick="closeSettings('history')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">History</span></div>
-  <div class="settings-body">
-    <div style="font-size:12px;margin-bottom:14px;padding:10px 12px;background:var(--amber-light);border-radius:var(--radius-sm);color:#633806;">Showing the last 30 inventory actions. Older entries are automatically removed.</div>
-    <div id="historyList"></div>
-  </div>
-</div>
- 
-<!-- SETTINGS: FAVORITES -->
-<div class="overlay settings-panel" id="settings-favorites">
-  <div class="settings-head"><button class="back-btn" onclick="closeSettings('favorites')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Favorite Settings</span></div>
-  <div class="settings-body">
-    <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Items purchased repeatedly within the selected window are automatically marked as favorites.</div>
-    <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:10px;">Tracking window</div>
-    <button class="freq-btn" onclick="setFreq(this,'2 weeks')">2 weeks</button>
-    <button class="freq-btn" onclick="setFreq(this,'1 month')">1 month</button>
-    <button class="freq-btn active" onclick="setFreq(this,'2 months')">2 months <span style="font-size:11px;opacity:0.7;">(current)</span></button>
-    <button class="freq-btn" onclick="setFreq(this,'3 months')">3 months</button>
-    <button class="freq-btn" onclick="setFreq(this,'5 months')">5 months</button>
-    <button class="freq-btn" onclick="setFreq(this,'6 months')">6 months</button>
-    <button class="freq-btn" onclick="setFreq(this,'1 year')">1 year</button>
-  </div>
-</div>
- 
-<!-- SETTINGS: PRIVACY -->
-<div class="overlay settings-panel" id="settings-privacy">
-  <div class="settings-head"><button class="back-btn" onclick="closeSettings('privacy')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Privacy</span></div>
-  <div class="settings-body">
-    <div style="font-size:12px;color:var(--muted);margin-bottom:20px;">These actions are permanent and cannot be undone.</div>
-    <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px;">Shared accounts</div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Removing all shared accounts will revoke access for every household member immediately.</div>
-    <button class="danger-btn" onclick="removeAllShared()">Remove all shared accounts</button>
-    <div style="font-size:13px;font-weight:500;color:var(--text);margin:16px 0 8px;">Inventory data</div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">This will permanently delete your entire inventory, shopping list, history, and settings.</div>
-    <button class="danger-btn" onclick="deleteAllData()">Delete all data</button>
-  </div>
-</div>
- 
-<!-- EDIT ITEM SHEET -->
-<div class="overlay sheet-bg" id="editSheet">
-  <div class="sheet">
-    <div class="sheet-title">Edit item</div><div class="sheet-sub">Update the details below</div>
-    <input type="hidden" id="editId">
-    <input type="text" id="editName" placeholder="Item name">
-    <div class="sheet-row" style="margin-bottom:10px;"><select id="editCategory"></select><select id="editLocation"><option>Kitchen</option><option>Bathroom</option><option>Garage</option><option>Laundry</option><option>Other</option></select></div>
-    <div class="sheet-row" style="margin-bottom:10px;"><input type="number" id="editQty" min="0" placeholder="Qty"><select id="editUnit"></select></div>
-    <select id="editStatus"><option value="ok">In stock</option><option value="low">Low</option><option value="out">Out</option></select>
-    <div class="sheet-actions" style="margin-top:14px;"><button class="btn-cancel" onclick="closeEditSheet()">Cancel</button><button class="btn-confirm" onclick="confirmEdit()">Save changes</button></div>
-  </div>
-</div>
- 
-<!-- ADD MEMBER SHEET -->
-<div class="overlay sheet-bg" id="addMemberSheet">
-  <div class="sheet">
-    <div class="sheet-title">Add a member</div><div class="sheet-sub">Invite someone to view and edit your inventory</div>
-    <input type="text" id="newMemberName" placeholder="Full name">
-    <input type="text" id="newMemberEmail" placeholder="Email address">
-    <div class="sheet-actions"><button class="btn-cancel" onclick="closeAddMember()">Cancel</button><button class="btn-confirm" onclick="confirmAddMember()">Send invite</button></div>
-  </div>
-</div>
- 
-<!-- REMOVE MEMBER SHEET -->
-<div class="overlay sheet-bg" id="removeMemberSheet">
-  <div class="sheet">
-    <div class="sheet-title" id="removeSheetTitle">Remove member?</div><div class="sheet-sub">They'll lose access to your household inventory.</div>
-    <button class="btn-confirm" style="width:100%;background:#FCEBEB;color:var(--red-dark);margin-bottom:8px;" onclick="confirmRemoveMember()">Remove member</button>
-    <button class="btn-cancel" style="width:100%;" onclick="closeRemoveMember()">Cancel</button>
-  </div>
-</div>
- 
-<!-- ADD SHOP ITEM SHEET -->
-<div class="overlay sheet-bg" id="addShopSheet">
-  <div class="sheet">
-    <div class="sheet-title">Add to shopping list</div><div class="sheet-sub">Add an item you need to pick up</div>
-    <input type="text" id="shopItemName" placeholder="Item name">
-    <select id="shopItemCat"></select>
-    <div class="sheet-actions"><button class="btn-cancel" onclick="closeAddShopItem()">Cancel</button><button class="btn-confirm" onclick="confirmAddShopItem()">Add</button></div>
-  </div>
-</div>
- 
-<!-- CONFIRM SHEET -->
-<div class="overlay sheet-bg" id="confirmSheet">
-  <div class="sheet">
-    <div class="sheet-title" id="confirmTitle">Are you sure?</div>
-    <div class="sheet-sub" id="confirmSub">This action cannot be undone.</div>
-    <button class="btn-confirm" id="confirmAction" style="width:100%;background:#FCEBEB;color:var(--red-dark);margin-bottom:8px;">Confirm</button>
-    <button class="btn-cancel" style="width:100%;" onclick="document.getElementById('confirmSheet').classList.remove('open')">Cancel</button>
-  </div>
-</div>
- 
-<!-- SCREEN: HOME -->
-<div class="screen active" id="screen-home">
-  <div class="topbar">
-    <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
-    <div class="logo">shelf<span>ie</span></div>
-    <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot" id="notifDot"></div></div>
-  </div>
-  <div class="content">
-    <div class="page-greeting">Good morning, Alex</div>
-    <div class="page-title">Your inventory</div>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Total items</div></div>
-      <div class="stat-card"><div class="stat-num" style="color:var(--red);" id="lowCount">0</div><div class="stat-label">Running low</div></div>
-    </div>
-    <div class="sec-head">
-      <div class="sec-title"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.1 2.2 2.4.4-1.7 1.7.4 2.4L7 6.6l-2.2 1.1.4-2.4L3.5 3.6l2.4-.4L7 1.5z" fill="#BA7517"/></svg>Favorites</div>
-      <button onclick="openManageFavs()" style="background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px 10px;font-size:11px;font-weight:500;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;">Manage Favorites</button>
-    </div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:8px;" id="freqLabel">repeat purchases · 2 months</div>
-    <div class="favs-scroll" id="favsStrip"></div>
-    <div class="sec-title" style="margin-bottom:10px;">Recent actions</div>
-    <div id="homeItemsList"></div>
-  </div>
-  <div class="bottomnav">
-    <div class="nav-item" onclick="navigate('home')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#1D9E75" stroke-width="1.5" fill="none"/></svg><span class="nav-label active">Home</span></div>
-    <div class="nav-item" onclick="navigate('inventory')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/></svg><span class="nav-label">Inventory</span></div>
-    <div class="nav-item" onclick="navigate('add')"><div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><span class="nav-label" style="margin-top:6px;">Add</span></div>
-    <div class="nav-item" onclick="navigate('shopping')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 3h3l3 9h8l2.5-6H6" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.2" fill="#888780"/><circle cx="15" cy="18" r="1.2" fill="#888780"/></svg><span class="nav-label">Shopping</span></div>
-    <div class="nav-item" onclick="navigate('shared')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg><span class="nav-label">Shared</span></div>
-  </div>
-</div>
- 
-<!-- SCREEN: INVENTORY -->
-<div class="screen" id="screen-inventory">
-  <div class="topbar">
-    <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
-    <div class="logo">shelf<span>ie</span></div>
-    <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot"></div></div>
-  </div>
-  <div class="content" id="inventoryContent">
-    <!-- filled by renderInventory() -->
-  </div>
-  <div class="bottomnav">
-    <div class="nav-item" onclick="navigate('home')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg><span class="nav-label">Home</span></div>
-    <div class="nav-item" onclick="navigate('inventory')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/></svg><span class="nav-label active">Inventory</span></div>
-    <div class="nav-item" onclick="navigate('add')"><div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><span class="nav-label" style="margin-top:6px;">Add</span></div>
-    <div class="nav-item" onclick="navigate('shopping')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 3h3l3 9h8l2.5-6H6" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.2" fill="#888780"/><circle cx="15" cy="18" r="1.2" fill="#888780"/></svg><span class="nav-label">Shopping</span></div>
-    <div class="nav-item" onclick="navigate('shared')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg><span class="nav-label">Shared</span></div>
-  </div>
-</div>
- 
-<!-- SCREEN: ADD ITEM -->
-<div class="screen" id="screen-add">
-  <div class="topbar">
-    <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
-    <div class="logo">shelf<span>ie</span></div>
-    <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot"></div></div>
-  </div>
-  <div class="content">
-    <div class="page-title">Add item</div>
-    <div class="add-form">
-      <div class="form-group"><label class="form-label">Item name</label><input class="form-input" id="addName" type="text" placeholder="e.g. Olive oil"></div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">Category</label><select class="form-input" id="addCategory"></select></div>
-        <div class="form-group"><label class="form-label">Location</label><select class="form-input" id="addLocation"><option>Kitchen</option><option>Bathroom</option><option>Garage</option><option>Laundry</option><option>Other</option></select></div>
+
+  <!-- MENU DRAWER -->
+  <div class="overlay menu-drawer" id="menuDrawer">
+    <div class="menu-head"><span class="menu-head-title">shelf<span style="color:var(--green);">ie</span></span><button class="close-btn" onclick="closeMenu()">✕</button></div>
+    <div class="menu-body">
+      <div class="menu-item" onclick="closeMenu();openSettings('categories')">
+        <div class="menu-icon" style="background:#E6F1FB;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.2" stroke="#185FA5" stroke-width="1.3"/><rect x="10" y="2" width="6" height="6" rx="1.2" stroke="#185FA5" stroke-width="1.3"/><rect x="2" y="10" width="6" height="6" rx="1.2" stroke="#185FA5" stroke-width="1.3"/><rect x="10" y="10" width="6" height="6" rx="1.2" stroke="#185FA5" stroke-width="1.3"/></svg></div>
+        <div><div class="menu-item-label">Manage Categories</div><div class="menu-item-sub">Add or remove item categories</div></div>
       </div>
-      <div class="form-row">
-        <div class="form-group"><label class="form-label">Quantity</label><input class="form-input" id="addQty" type="number" min="0" value="1"></div>
-        <div class="form-group"><label class="form-label">Unit</label><select class="form-input" id="addUnit"></select></div>
+      <div class="menu-item" onclick="closeMenu();openSettings('units')">
+        <div class="menu-icon" style="background:var(--amber-light);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M5 14V4M5 4l3 3M5 4l-3 3" stroke="#BA7517" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 4v10M13 14l3-3M13 14l-3-3" stroke="#BA7517" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><div class="menu-item-label">Units & Measurements</div><div class="menu-item-sub">Customize quantity units</div></div>
       </div>
-      <div class="form-group"><label class="form-label">Status</label><select class="form-input" id="addStatus"><option value="ok">In stock</option><option value="low">Low</option><option value="out">Out</option></select></div>
-      <button class="btn-submit" onclick="addItem()">Add to inventory</button>
-      <button class="btn-back" onclick="navigate('home')">Cancel</button>
+      <div class="menu-item" onclick="closeMenu();openSettings('permissions')">
+        <div class="menu-icon" style="background:#EEEDFE;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="6" cy="6" r="3" stroke="#534AB7" stroke-width="1.3"/><path d="M1 16c0-3 2.2-5 5-5M11 10h6M14 7v6" stroke="#534AB7" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div><div class="menu-item-label">Shared Permissions</div><div class="menu-item-sub">Control what members can do</div></div>
+      </div>
+      <div class="menu-item" onclick="closeMenu();openSettings('history')">
+        <div class="menu-icon" style="background:var(--green-light);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="6.5" stroke="#0F6E56" stroke-width="1.3"/><path d="M9 5v4l2.5 2.5" stroke="#0F6E56" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <div><div class="menu-item-label">History</div><div class="menu-item-sub">Last 30 inventory changes</div></div>
+      </div>
+      <div class="menu-item" onclick="closeMenu();openSettings('favorites')">
+        <div class="menu-icon" style="background:#FAEEDA;"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 3.6 4 .6-2.9 2.8.7 4L9 11l-3.6 1.9.7-4L3.2 6.2l4-.6L9 2z" stroke="#BA7517" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg></div>
+        <div><div class="menu-item-label">Favorite Settings</div><div class="menu-item-sub">Change tracking frequency</div></div>
+      </div>
+      <div class="menu-item" onclick="closeMenu();openSettings('privacy')">
+        <div class="menu-icon" style="background:var(--red-light);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L3 5v5c0 3.5 2.5 6.5 6 7.5 3.5-1 6-4 6-7.5V5L9 2z" stroke="#791F1F" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg></div>
+        <div><div class="menu-item-label">Privacy</div><div class="menu-item-sub">Delete data & shared accounts</div></div>
+      </div>
     </div>
   </div>
-</div>
- 
-<!-- SCREEN: SHOPPING -->
-<div class="screen" id="screen-shopping">
-  <div class="topbar">
-    <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
-    <div class="logo">shelf<span>ie</span></div>
+
+  <!-- SETTINGS: CATEGORIES -->
+  <div class="overlay settings-panel" id="settings-categories">
+    <div class="settings-head"><button class="back-btn" onclick="closeSettings('categories')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Manage Categories</span></div>
+    <div class="settings-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Categories in use by an existing item cannot be removed.</div>
+      <div id="categoryChips" style="display:flex;flex-wrap:wrap;"></div>
+      <div class="chip-input-row"><input class="chip-input" id="newCategoryInput" placeholder="New category name" onkeydown="if(event.key==='Enter')addCategory()"><button class="add-chip-btn" onclick="addCategory()">Add</button></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS: UNITS -->
+  <div class="overlay settings-panel" id="settings-units">
+    <div class="settings-head"><button class="back-btn" onclick="closeSettings('units')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Units & Measurements</span></div>
+    <div class="settings-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Units in use by an existing item cannot be removed.</div>
+      <div id="unitChips" style="display:flex;flex-wrap:wrap;"></div>
+      <div class="chip-input-row"><input class="chip-input" id="newUnitInput" placeholder="New unit (e.g. gallons)" onkeydown="if(event.key==='Enter')addUnit()"><button class="add-chip-btn" onclick="addUnit()">Add</button></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS: PERMISSIONS -->
+  <div class="overlay settings-panel" id="settings-permissions">
+    <div class="settings-head"><button class="back-btn" onclick="closeSettings('permissions')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Shared Permissions</span></div>
+    <div class="settings-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Changes update the Shared tab immediately.</div>
+      <div id="permissionsList"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS: HISTORY -->
+  <div class="overlay settings-panel" id="settings-history">
+    <div class="settings-head"><button class="back-btn" onclick="closeSettings('history')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">History</span></div>
+    <div class="settings-body">
+      <div style="font-size:12px;margin-bottom:14px;padding:10px 12px;background:var(--amber-light);border-radius:var(--radius-sm);color:#633806;">Showing the last 30 inventory actions. Older entries are automatically removed.</div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS: FAVORITES -->
+  <div class="overlay settings-panel" id="settings-favorites">
+    <div class="settings-head"><button class="back-btn" onclick="closeSettings('favorites')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Favorite Settings</span></div>
+    <div class="settings-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Items purchased repeatedly within the selected window are automatically marked as favorites.</div>
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:10px;">Tracking window</div>
+      <button class="freq-btn" onclick="setFreq(this,'2 weeks')">2 weeks</button>
+      <button class="freq-btn" onclick="setFreq(this,'1 month')">1 month</button>
+      <button class="freq-btn active" onclick="setFreq(this,'2 months')">2 months <span style="font-size:11px;opacity:0.7;">(current)</span></button>
+      <button class="freq-btn" onclick="setFreq(this,'3 months')">3 months</button>
+      <button class="freq-btn" onclick="setFreq(this,'5 months')">5 months</button>
+      <button class="freq-btn" onclick="setFreq(this,'6 months')">6 months</button>
+      <button class="freq-btn" onclick="setFreq(this,'1 year')">1 year</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS: PRIVACY -->
+  <div class="overlay settings-panel" id="settings-privacy">
+    <div class="settings-head"><button class="back-btn" onclick="closeSettings('privacy')"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="settings-title">Privacy</span></div>
+    <div class="settings-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:20px;">These actions are permanent and cannot be undone.</div>
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:8px;">Shared accounts</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Removing all shared accounts will revoke access for every household member immediately.</div>
+      <button class="danger-btn" onclick="removeAllShared()">Remove all shared accounts</button>
+      <div style="font-size:13px;font-weight:500;color:var(--text);margin:16px 0 8px;">Inventory data</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">This will permanently delete your entire inventory, shopping list, history, and settings.</div>
+      <button class="danger-btn" onclick="deleteAllData()">Delete all data</button>
+    </div>
+  </div>
+
+  <!-- EDIT ITEM SHEET -->
+  <div class="overlay sheet-bg" id="editSheet">
+    <div class="sheet">
+      <div class="sheet-title">Edit item</div><div class="sheet-sub">Update the details below</div>
+      <input type="hidden" id="editId">
+      <input type="text" id="editName" placeholder="Item name">
+      <div class="sheet-row" style="margin-bottom:10px;"><select id="editCategory"></select><select id="editLocation"><option>Kitchen</option><option>Bathroom</option><option>Garage</option><option>Laundry</option><option>Other</option></select></div>
+      <div class="sheet-row" style="margin-bottom:10px;"><input type="number" id="editQty" min="0" placeholder="Qty"><select id="editUnit"></select></div>
+      <select id="editStatus"><option value="ok">In stock</option><option value="low">Low</option><option value="out">Out</option></select>
+      <div class="sheet-actions" style="margin-top:14px;"><button class="btn-cancel" onclick="closeEditSheet()">Cancel</button><button class="btn-confirm" onclick="confirmEdit()">Save changes</button></div>
+    </div>
+  </div>
+
+  <!-- ADD MEMBER SHEET -->
+  <div class="overlay sheet-bg" id="addMemberSheet">
+    <div class="sheet">
+      <div class="sheet-title">Add a member</div><div class="sheet-sub">Invite someone to view and edit your inventory</div>
+      <input type="text" id="newMemberName" placeholder="Full name">
+      <input type="text" id="newMemberEmail" placeholder="Email address">
+      <div class="sheet-actions"><button class="btn-cancel" onclick="closeAddMember()">Cancel</button><button class="btn-confirm" onclick="confirmAddMember()">Send invite</button></div>
+    </div>
+  </div>
+
+  <!-- REMOVE MEMBER SHEET -->
+  <div class="overlay sheet-bg" id="removeMemberSheet">
+    <div class="sheet">
+      <div class="sheet-title" id="removeSheetTitle">Remove member?</div><div class="sheet-sub">They'll lose access to your household inventory.</div>
+      <button class="btn-confirm" style="width:100%;background:#FCEBEB;color:var(--red-dark);margin-bottom:8px;" onclick="confirmRemoveMember()">Remove member</button>
+      <button class="btn-cancel" style="width:100%;" onclick="closeRemoveMember()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ADD SHOP ITEM SHEET -->
+  <div class="overlay sheet-bg" id="addShopSheet">
+    <div class="sheet">
+      <div class="sheet-title">Add to shopping list</div><div class="sheet-sub">Add an item you need to pick up</div>
+      <input type="text" id="shopItemName" placeholder="Item name">
+      <select id="shopItemCat"></select>
+      <div class="sheet-actions"><button class="btn-cancel" onclick="closeAddShopItem()">Cancel</button><button class="btn-confirm" onclick="confirmAddShopItem()">Add</button></div>
+    </div>
+  </div>
+
+  <!-- CONFIRM SHEET -->
+  <div class="overlay sheet-bg" id="confirmSheet">
+    <div class="sheet">
+      <div class="sheet-title" id="confirmTitle">Are you sure?</div>
+      <div class="sheet-sub" id="confirmSub">This action cannot be undone.</div>
+      <button class="btn-confirm" id="confirmAction" style="width:100%;background:#FCEBEB;color:var(--red-dark);margin-bottom:8px;">Confirm</button>
+      <button class="btn-cancel" style="width:100%;" onclick="document.getElementById('confirmSheet').classList.remove('open')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: HOME -->
+  <div class="screen active" id="screen-home">
+    <div class="topbar">
+      <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot" id="notifDot"></div></div>
+    </div>
+    <div class="content">
+      <div class="page-greeting">Good morning, Alex</div>
+      <div class="page-title">Your inventory</div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-num" id="totalCount">0</div><div class="stat-label">Total items</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--red);" id="lowCount">0</div><div class="stat-label">Running low</div></div>
+      </div>
+      <div class="sec-head">
+        <div class="sec-title"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.1 2.2 2.4.4-1.7 1.7.4 2.4L7 6.6l-2.2 1.1.4-2.4L3.5 3.6l2.4-.4L7 1.5z" fill="#BA7517"/></svg>Favorites</div>
+        <button onclick="openManageFavs()" style="background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:4px 10px;font-size:11px;font-weight:500;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;">Manage Favorites</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;" id="freqLabel">repeat purchases · 2 months</div>
+      <div class="favs-scroll" id="favsStrip"></div>
+      <div class="sec-title" style="margin-bottom:10px;">Recent actions</div>
+      <div id="homeItemsList"></div>
+    </div>
+    <div class="bottomnav">
+      <div class="nav-item" onclick="navigate('home')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#1D9E75" stroke-width="1.5" fill="none"/></svg><span class="nav-label active">Home</span></div>
+      <div class="nav-item" onclick="navigate('inventory')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/></svg><span class="nav-label">Inventory</span></div>
+      <div class="nav-item" onclick="navigate('add')"><div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><span class="nav-label" style="margin-top:6px;">Add</span></div>
+      <div class="nav-item" onclick="navigate('shopping')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 3h3l3 9h8l2.5-6H6" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.2" fill="#888780"/><circle cx="15" cy="18" r="1.2" fill="#888780"/></svg><span class="nav-label">Shopping</span></div>
+      <div class="nav-item" onclick="navigate('shared')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg><span class="nav-label">Shared</span></div>
+    </div>
+  </div>
+
+  <!-- SCREEN: INVENTORY -->
+  <div class="screen" id="screen-inventory">
+    <div class="topbar">
+      <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
+      <div class="logo">shelf<span>ie</span></div>
       <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot"></div></div>
-  </div>
-  <div class="content">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-      <div class="page-title" style="margin-bottom:0;">Shopping list</div>
-      <button onclick="openAddShopItem()" style="display:flex;align-items:center;gap:5px;background:var(--green);border:none;border-radius:var(--radius-sm);padding:7px 12px;font-size:12px;font-weight:500;color:white;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;">+ Add Item</button>
     </div>
-    <div id="shoppingList"></div>
-    <div style="margin-top:16px;padding:12px;background:var(--green-light);border-radius:var(--radius);border:1px solid rgba(29,158,117,0.2);"><div style="font-size:12px;font-weight:500;color:var(--green-dark);margin-bottom:2px;">One-tap to inventory</div><div style="font-size:11px;color:var(--green-dark);opacity:0.8;">Check an item to move it. Existing entries are updated, not duplicated.</div></div>
-  </div>
-  <div class="bottomnav">
-    <div class="nav-item" onclick="navigate('home')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg><span class="nav-label">Home</span></div>
-    <div class="nav-item" onclick="navigate('inventory')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/></svg><span class="nav-label">Inventory</span></div>
-    <div class="nav-item" onclick="navigate('add')"><div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><span class="nav-label" style="margin-top:6px;">Add</span></div>
-    <div class="nav-item" onclick="navigate('shopping')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 3h3l3 9h8l2.5-6H6" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.2" fill="#1D9E75"/><circle cx="15" cy="18" r="1.2" fill="#1D9E75"/></svg><span class="nav-label active">Shopping</span></div>
-    <div class="nav-item" onclick="navigate('shared')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg><span class="nav-label">Shared</span></div>
-  </div>
-</div>
- 
-<!-- SCREEN: SHARED -->
-<div class="screen" id="screen-shared">
-  <div class="topbar">
-    <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
-    <div class="logo">shelf<span>ie</span></div>
-    <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot"></div></div>
-  </div>
-  <div class="content">
-    <div class="page-title">Household</div>
-    <div class="card my-card">
-      <div class="my-top">
-        <div class="avatar-lg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" stroke="#0F6E56" stroke-width="1.4"/><path d="M3 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#0F6E56" stroke-width="1.4" stroke-linecap="round"/></svg></div>
-        <div><div style="font-size:15px;font-weight:500;color:var(--text);">Alex Johnson</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">Owner · full access</div></div>
-      </div>
-      <div class="household-row"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6L6.5 1.5 11.5 6v5.5a.5.5 0 0 1-.5.5H8.5V9h-4v3H2a.5.5 0 0 1-.5-.5V6z" stroke="#888780" stroke-width="1.1"/></svg><span style="font-size:11px;color:var(--muted);">Household:</span><span style="font-size:13px;font-weight:500;color:var(--text);">The Johnson Home</span></div>
+    <div class="content" id="inventoryContent">
+      <!-- filled by renderInventory() -->
     </div>
-    <div class="sec-head">
-      <div class="sec-title">Members <span id="memberCount" style="color:var(--muted);font-weight:400;font-size:13px;">(3)</span></div>
-      <button class="btn-add-member" onclick="document.getElementById('addMemberSheet').classList.add('open')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>Add member</button>
+    <div class="bottomnav">
+      <div class="nav-item" onclick="navigate('home')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg><span class="nav-label">Home</span></div>
+      <div class="nav-item" onclick="navigate('inventory')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#1D9E75" stroke-width="1.5"/></svg><span class="nav-label active">Inventory</span></div>
+      <div class="nav-item" onclick="navigate('add')"><div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><span class="nav-label" style="margin-top:6px;">Add</span></div>
+      <div class="nav-item" onclick="navigate('shopping')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 3h3l3 9h8l2.5-6H6" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.2" fill="#888780"/><circle cx="15" cy="18" r="1.2" fill="#888780"/></svg><span class="nav-label">Shopping</span></div>
+      <div class="nav-item" onclick="navigate('shared')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg><span class="nav-label">Shared</span></div>
     </div>
-    <div id="membersList"></div>
   </div>
-  <div class="bottomnav">
-    <div class="nav-item" onclick="navigate('home')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg><span class="nav-label">Home</span></div>
-    <div class="nav-item" onclick="navigate('inventory')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/></svg><span class="nav-label">Inventory</span></div>
-    <div class="nav-item" onclick="navigate('add')"><div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><span class="nav-label" style="margin-top:6px;">Add</span></div>
-    <div class="nav-item" onclick="navigate('shopping')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 3h3l3 9h8l2.5-6H6" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.2" fill="#888780"/><circle cx="15" cy="18" r="1.2" fill="#888780"/></svg><span class="nav-label">Shopping</span></div>
-    <div class="nav-item" onclick="navigate('shared')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#1D9E75" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#1D9E75" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg><span class="nav-label active">Shared</span></div>
-  </div>
-</div>
- 
-<!-- ITEM DETAIL OVERLAY -->
-<div class="overlay sheet-bg" id="itemDetailSheet">
-  <div class="sheet" style="padding-bottom:32px;">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-      <div id="detailIcon" style="width:44px;height:44px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
-      <div style="flex:1;">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span id="detailName" style="font-size:16px;font-weight:500;color:var(--text);"></span>
-          <span id="detailStar"></span>
+
+  <!-- SCREEN: ADD ITEM -->
+  <div class="screen" id="screen-add">
+    <div class="topbar">
+      <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot"></div></div>
+    </div>
+    <div class="content">
+      <div class="page-title">Add item</div>
+      <div class="add-form">
+        <div class="form-group"><label class="form-label">Item name</label><input class="form-input" id="addName" type="text" placeholder="e.g. Olive oil"></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Category</label><select class="form-input" id="addCategory"></select></div>
+          <div class="form-group"><label class="form-label">Location</label><select class="form-input" id="addLocation"><option>Kitchen</option><option>Bathroom</option><option>Garage</option><option>Laundry</option><option>Other</option></select></div>
         </div>
-        <div id="detailBadge" style="margin-top:4px;"></div>
-      </div>
-      <button onclick="document.getElementById('itemDetailSheet').classList.remove('open')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1;align-self:flex-start;">✕</button>
-    </div>
-    <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;color:var(--muted);">Category</span>
-        <span id="detailCategory" style="font-size:13px;font-weight:500;color:var(--text);"></span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;color:var(--muted);">Location</span>
-        <span id="detailLocation" style="font-size:13px;font-weight:500;color:var(--text);"></span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;color:var(--muted);">Quantity</span>
-        <span id="detailQty" style="font-size:13px;font-weight:500;color:var(--text);"></span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;color:var(--muted);">Date added</span>
-        <span id="detailDate" style="font-size:13px;font-weight:500;color:var(--text);"></span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:12px;color:var(--muted);">Added by</span>
-        <span id="detailBy" style="font-size:13px;font-weight:500;color:var(--text);"></span>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Quantity</label><input class="form-input" id="addQty" type="number" min="0" value="1"></div>
+          <div class="form-group"><label class="form-label">Unit</label><select class="form-input" id="addUnit"></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Status</label><select class="form-input" id="addStatus"><option value="ok">In stock</option><option value="low">Low</option><option value="out">Out</option></select></div>
+        <button class="btn-submit" onclick="addItem()">Add to inventory</button>
+        <button class="btn-back" onclick="navigate('home')">Cancel</button>
       </div>
     </div>
   </div>
-</div>
- 
-<!-- MANAGE FAVORITES PANEL -->
-<div class="overlay settings-panel" id="manageFavsPanel">
-  <div class="settings-head">
-    <button class="back-btn" onclick="closeManageFavs()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <span class="settings-title">Manage Favorites</span>
-    <button onclick="openAddFavSheet()" style="margin-left:auto;background:var(--green);border:none;border-radius:var(--radius-sm);padding:6px 12px;font-size:12px;font-weight:500;color:white;font-family:'DM Sans',sans-serif;cursor:pointer;">+ Add</button>
-  </div>
-  <div class="settings-body">
-    <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Manually pin, edit, or remove items from your Favorites strip.</div>
-    <div id="manageFavsList"></div>
-  </div>
-</div>
- 
-<!-- ADD FAVORITE SHEET -->
-<div class="overlay sheet-bg" id="addFavSheet">
-  <div class="sheet">
-    <div class="sheet-title">Add a favorite</div>
-    <div class="sheet-sub">Choose an item from your inventory to pin as a favorite</div>
-    <select id="favItemSelect"></select>
-    <div class="sheet-actions">
-      <button class="btn-cancel" onclick="closeAddFavSheet()">Cancel</button>
-      <button class="btn-confirm" onclick="confirmAddFav()">Add to favorites</button>
+
+  <!-- SCREEN: SHOPPING -->
+  <div class="screen" id="screen-shopping">
+    <div class="topbar">
+      <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot"></div></div>
+    </div>
+    <div class="content">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div class="page-title" style="margin-bottom:0;">Shopping list</div>
+        <button onclick="openAddShopItem()" style="display:flex;align-items:center;gap:5px;background:var(--green);border:none;border-radius:var(--radius-sm);padding:7px 12px;font-size:12px;font-weight:500;color:white;font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;">+ Add Item</button>
+      </div>
+      <div id="shoppingList"></div>
+      <div style="margin-top:16px;padding:12px;background:var(--green-light);border-radius:var(--radius);border:1px solid rgba(29,158,117,0.2);"><div style="font-size:12px;font-weight:500;color:var(--green-dark);margin-bottom:2px;">One-tap to inventory</div><div style="font-size:11px;color:var(--green-dark);opacity:0.8;">Check an item to move it. Existing entries are updated, not duplicated.</div></div>
+    </div>
+    <div class="bottomnav">
+      <div class="nav-item" onclick="navigate('home')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg><span class="nav-label">Home</span></div>
+      <div class="nav-item" onclick="navigate('inventory')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/></svg><span class="nav-label">Inventory</span></div>
+      <div class="nav-item" onclick="navigate('add')"><div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><span class="nav-label" style="margin-top:6px;">Add</span></div>
+      <div class="nav-item" onclick="navigate('shopping')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 3h3l3 9h8l2.5-6H6" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.2" fill="#1D9E75"/><circle cx="15" cy="18" r="1.2" fill="#1D9E75"/></svg><span class="nav-label active">Shopping</span></div>
+      <div class="nav-item" onclick="navigate('shared')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#888780" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg><span class="nav-label">Shared</span></div>
     </div>
   </div>
-</div>
- 
-<!-- EDIT FAVORITE SHEET -->
-<div class="overlay sheet-bg" id="editFavSheet">
-  <div class="sheet">
-    <div class="sheet-title">Edit favorite</div>
-    <div class="sheet-sub">Change which inventory item this favorite points to</div>
-    <input type="hidden" id="editFavId">
-    <select id="editFavItemSelect"></select>
-    <div class="sheet-actions">
-      <button class="btn-cancel" onclick="closeEditFavSheet()">Cancel</button>
-      <button class="btn-confirm" onclick="confirmEditFav()">Save</button>
+
+  <!-- SCREEN: SHARED -->
+  <div class="screen" id="screen-shared">
+    <div class="topbar">
+      <div class="icon-btn" onclick="openMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3.5" width="12" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="7.25" width="8" height="1.5" rx="0.75" fill="#1a1a18"/><rect x="2" y="11" width="10" height="1.5" rx="0.75" fill="#1a1a18"/></svg></div>
+      <div class="logo">shelf<span>ie</span></div>
+      <div class="icon-btn" onclick="openNotif()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a4.5 4.5 0 0 0-4.5 4.5v2.5L2 10h12l-1.5-1.5V6A4.5 4.5 0 0 0 8 1.5z" stroke="#1a1a18" stroke-width="1.2" fill="none"/><path d="M6.5 10.5a1.5 1.5 0 0 0 3 0" stroke="#1a1a18" stroke-width="1.2" fill="none"/></svg><div class="notif-dot"></div></div>
+    </div>
+    <div class="content">
+      <div class="page-title">Household</div>
+      <div class="card my-card">
+        <div class="my-top">
+          <div class="avatar-lg"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="8" r="4" stroke="#0F6E56" stroke-width="1.4"/><path d="M3 20c0-4 3.6-7 8-7s8 3 8 7" stroke="#0F6E56" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div><div style="font-size:15px;font-weight:500;color:var(--text);">Alex Johnson</div><div style="font-size:11px;color:var(--muted);margin-top:2px;">Owner · full access</div></div>
+        </div>
+        <div class="household-row"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6L6.5 1.5 11.5 6v5.5a.5.5 0 0 1-.5.5H8.5V9h-4v3H2a.5.5 0 0 1-.5-.5V6z" stroke="#888780" stroke-width="1.1"/></svg><span style="font-size:11px;color:var(--muted);">Household:</span><span style="font-size:13px;font-weight:500;color:var(--text);">The Johnson Home</span></div>
+      </div>
+      <div class="sec-head">
+        <div class="sec-title">Members <span id="memberCount" style="color:var(--muted);font-weight:400;font-size:13px;">(3)</span></div>
+        <button class="btn-add-member" onclick="document.getElementById('addMemberSheet').classList.add('open')"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>Add member</button>
+      </div>
+      <div id="membersList"></div>
+    </div>
+    <div class="bottomnav">
+      <div class="nav-item" onclick="navigate('home')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 10L11 3l8 7v9a1 1 0 0 1-1 1H14v-5H8v5H4a1 1 0 0 1-1-1v-9z" stroke="#888780" stroke-width="1.5" fill="none"/></svg><span class="nav-label">Home</span></div>
+      <div class="nav-item" onclick="navigate('inventory')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="3" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="3" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/><rect x="12" y="12" width="7" height="7" rx="1.5" stroke="#888780" stroke-width="1.5"/></svg><span class="nav-label">Inventory</span></div>
+      <div class="nav-item" onclick="navigate('add')"><div class="fab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4v12M4 10h12" stroke="white" stroke-width="2" stroke-linecap="round"/></svg></div><span class="nav-label" style="margin-top:6px;">Add</span></div>
+      <div class="nav-item" onclick="navigate('shopping')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M2 3h3l3 9h8l2.5-6H6" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="18" r="1.2" fill="#888780"/><circle cx="15" cy="18" r="1.2" fill="#888780"/></svg><span class="nav-label">Shopping</span></div>
+      <div class="nav-item" onclick="navigate('shared')"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="8" cy="8" r="3" stroke="#1D9E75" stroke-width="1.5"/><circle cx="15" cy="8" r="3" stroke="#1D9E75" stroke-width="1.5"/><path d="M2 19c0-3 2.5-5 6-5M11 19c0-3 2.5-5 6-5" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg><span class="nav-label active">Shared</span></div>
     </div>
   </div>
-</div>
- 
+
+  <!-- ITEM DETAIL OVERLAY -->
+  <div class="overlay sheet-bg" id="itemDetailSheet">
+    <div class="sheet" style="padding-bottom:32px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+        <div id="detailIcon" style="width:44px;height:44px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="detailName" style="font-size:16px;font-weight:500;color:var(--text);"></span>
+            <span id="detailStar"></span>
+          </div>
+          <div id="detailBadge" style="margin-top:4px;"></div>
+        </div>
+        <button onclick="document.getElementById('itemDetailSheet').classList.remove('open')" style="background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1;align-self:flex-start;">✕</button>
+      </div>
+      <div style="border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Category</span>
+          <span id="detailCategory" style="font-size:13px;font-weight:500;color:var(--text);"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Location</span>
+          <span id="detailLocation" style="font-size:13px;font-weight:500;color:var(--text);"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Quantity</span>
+          <span id="detailQty" style="font-size:13px;font-weight:500;color:var(--text);"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Date added</span>
+          <span id="detailDate" style="font-size:13px;font-weight:500;color:var(--text);"></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Added by</span>
+          <span id="detailBy" style="font-size:13px;font-weight:500;color:var(--text);"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANAGE FAVORITES PANEL -->
+  <div class="overlay settings-panel" id="manageFavsPanel">
+    <div class="settings-head">
+      <button class="back-btn" onclick="closeManageFavs()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span class="settings-title">Manage Favorites</span>
+      <button onclick="openAddFavSheet()" style="margin-left:auto;background:var(--green);border:none;border-radius:var(--radius-sm);padding:6px 12px;font-size:12px;font-weight:500;color:white;font-family:'DM Sans',sans-serif;cursor:pointer;">+ Add</button>
+    </div>
+    <div class="settings-body">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">Manually pin, edit, or remove items from your Favorites strip.</div>
+      <div id="manageFavsList"></div>
+    </div>
+  </div>
+
+  <!-- ADD FAVORITE SHEET -->
+  <div class="overlay sheet-bg" id="addFavSheet">
+    <div class="sheet">
+      <div class="sheet-title">Add a favorite</div>
+      <div class="sheet-sub">Choose an item from your inventory to pin as a favorite</div>
+      <select id="favItemSelect"></select>
+      <div class="sheet-actions">
+        <button class="btn-cancel" onclick="closeAddFavSheet()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmAddFav()">Add to favorites</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT FAVORITE SHEET -->
+  <div class="overlay sheet-bg" id="editFavSheet">
+    <div class="sheet">
+      <div class="sheet-title">Edit favorite</div>
+      <div class="sheet-sub">Change which inventory item this favorite points to</div>
+      <input type="hidden" id="editFavId">
+      <select id="editFavItemSelect"></select>
+      <div class="sheet-actions">
+        <button class="btn-cancel" onclick="closeEditFavSheet()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmEditFav()">Save</button>
+      </div>
+    </div>
+  </div>
+
 </div><!-- .phone -->
 <script>
-/* ── ICONS / COLORS ── */
-const iconMap={
-  Pantry:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="2" width="6" height="10" rx="2" stroke="#0F6E56" stroke-width="1.2"/><path d="M5 6h6" stroke="#0F6E56" stroke-width="1.2"/></svg>`,
-  Fridge:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="4" y="2" width="8" height="12" rx="2" stroke="#185FA5" stroke-width="1.2"/><path d="M4 7h8" stroke="#185FA5" stroke-width="1.2"/></svg>`,
-  Cleaning:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3C5.5 3 4 5 4 7.5c0 2 1.2 4 4 4s4-2 4-4.5C12 5 10.5 3 8 3z" stroke="#633806" stroke-width="1.2" fill="none"/></svg>`,
-  Household:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="4" width="10" height="7" rx="1.5" stroke="#3B6D11" stroke-width="1.2"/><path d="M6 4V3M10 4V3" stroke="#3B6D11" stroke-width="1.2" stroke-linecap="round"/></svg>`,
-  Health:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/></svg>`,
-  'Personal care':`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#534AB7" stroke-width="1.2"/></svg>`,
-  Other:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#888780" stroke-width="1.2"/></svg>`
-};
-const bgMap={Pantry:'#E1F5EE',Fridge:'#E6F1FB',Cleaning:'#FAEEDA',Household:'#EAF3DE',Health:'#EEEDFE','Personal care':'#EEEDFE',Other:'#F1EFE8'};
- 
-/* ── STATE ── */
-let categories=['Pantry','Fridge','Cleaning','Household','Health','Personal care','Other'];
-let units=['units','bottles','boxes','rolls','bags','cans','oz','lbs','gallons','packs'];
-let locations=['Kitchen','Bathroom','Garage','Laundry','Other'];
-let members=[
-  {id:'m0',name:'Sam Johnson',perm:'edit',initials:'SJ',bg:'#E6F1FB',color:'#0C447C'},
-  {id:'m1',name:'Morgan Rivera',perm:'edit',initials:'MR',bg:'#FBEAF0',color:'#72243E'},
-  {id:'m2',name:'Taylor Lee',perm:'view',initials:'TL',bg:'#EEEDFE',color:'#3C3489'}
-];
-let favFreq='2 months';
-let history=[];
-const MAX_HISTORY=30;
-let currentCategory=null; // null = category grid, string = items in that category
- 
-let inventory=[
-  {id:1,name:'Olive oil',category:'Pantry',location:'Kitchen',qty:1,unit:'bottles',status:'low',favorite:true,addedDate:'Jan 15, 2025',addedBy:'Alex Johnson'},
-  {id:2,name:'Pasta',category:'Pantry',location:'Kitchen',qty:3,unit:'boxes',status:'ok',favorite:true,addedDate:'Jan 18, 2025',addedBy:'Alex Johnson'},
-  {id:3,name:'Dish soap',category:'Cleaning',location:'Kitchen',qty:1,unit:'bottles',status:'low',favorite:false,addedDate:'Feb 2, 2025',addedBy:'Sam Johnson'},
-  {id:4,name:'Paper towels',category:'Household',location:'Kitchen',qty:0,unit:'rolls',status:'out',favorite:false,addedDate:'Feb 10, 2025',addedBy:'Alex Johnson'},
-  {id:5,name:'Milk',category:'Fridge',location:'Kitchen',qty:2,unit:'units',status:'ok',favorite:true,addedDate:'Feb 14, 2025',addedBy:'Morgan Rivera'},
-  {id:6,name:'Eggs',category:'Fridge',location:'Kitchen',qty:6,unit:'units',status:'ok',favorite:false,addedDate:'Feb 20, 2025',addedBy:'Alex Johnson'},
-  {id:7,name:'Laundry detergent',category:'Cleaning',location:'Laundry',qty:1,unit:'bottles',status:'low',favorite:false,addedDate:'Mar 1, 2025',addedBy:'Sam Johnson'},
-];
-let nextId=10;
-let shoppingList=[
-  {id:'s1',name:'Orange juice',category:'Fridge',done:false,addedBy:'Alex Johnson'},
-  {id:'s2',name:'Bread',category:'Pantry',done:false,addedBy:'Morgan Rivera'},
-  {id:'s3',name:'Trash bags',category:'Household',done:false,addedBy:'Sam Johnson'},
-  {id:'s4',name:'Coffee',category:'Pantry',done:false,addedBy:'Alex Johnson'},
-];
-let nextShopId=10;
-let pendingRemoveId=null;
- 
-/* ── HELPERS ── */
-function fmtDate(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
-function todayStr(){return fmtDate(new Date());}
-function badgeHTML(s){if(s==='low')return'<span class="badge badge-low">Low</span>';if(s==='out')return'<span class="badge badge-out">Out</span>';return'<span class="badge badge-ok">In stock</span>';}
-function starHTML(){return`<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1l1.1 2.2 2.4.4-1.7 1.7.4 2.4L5 6.6 2.8 7.7l.4-2.4L1.5 3.6l2.4-.4L5 1z" fill="#BA7517"/></svg>`;}
-function starBtn(id, isFav){
-  return isFav
-    ? `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="pointer-events:none;flex-shrink:0;"><path d="M8 2l1.6 3.3 3.6.5-2.6 2.5.6 3.6L8 10.2l-3.2 1.7.6-3.6L2.8 5.8l3.6-.5L8 2z" fill="#BA7517" stroke="#BA7517" stroke-width="0.5" stroke-linejoin="round"/></svg>`
-    : `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="pointer-events:none;flex-shrink:0;"><path d="M8 2l1.6 3.3 3.6.5-2.6 2.5.6 3.6L8 10.2l-3.2 1.7.6-3.6L2.8 5.8l3.6-.5L8 2z" fill="none" stroke="#b0aead" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
-}
-function toggleFavorite(id){
-  const it=inventory.find(i=>i.id===id);if(!it)return;
-  it.favorite=!it.favorite;
-  showToast(it.favorite ? it.name+' added to favorites' : it.name+' removed from favorites');
-  if(currentCategory!==null) renderCatItems();
-  renderHome();
-}const CART=`<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 1.5h1.5l1.5 4.5h4.5l1.5-3H3.5" stroke="#1D9E75" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="10" r="0.8" fill="#1D9E75"/><circle cx="8.5" cy="10" r="0.8" fill="#1D9E75"/></svg>`;
-const EDIT=`<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M7.5 1.5l2 2-6 6H1.5v-2l6-6z" stroke="#888780" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const X=`<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 2l7 7M9 2l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg>`;
-const BACK_ARROW=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
- 
-function permLabel(p){if(p==='edit')return'Can view & edit';if(p==='none')return'No access';return'View only';}
- 
-function addHistoryEntry(action,detail){
-  history.unshift({action,detail,date:todayStr(),by:'Alex Johnson'});
-  if(history.length>MAX_HISTORY)history=history.slice(0,MAX_HISTORY);
-}
- 
-function populateCategorySelects(){
-  ['addCategory','editCategory','shopItemCat'].forEach(id=>{
-    const el=document.getElementById(id);if(!el)return;
-    const cur=el.value;
-    el.innerHTML=categories.map(c=>`<option>${c}</option>`).join('');
-    if(categories.includes(cur))el.value=cur;
-  });
-}
-function populateUnitSelects(){
-  ['addUnit','editUnit'].forEach(id=>{
-    const el=document.getElementById(id);if(!el)return;
-    const cur=el.value;
-    el.innerHTML=units.map(u=>`<option>${u}</option>`).join('');
-    if(units.includes(cur))el.value=cur;
-  });
-}
- 
-/* ── NAVIGATION ── */
-function navigate(s){
-  document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));
-  document.getElementById('screen-'+s).classList.add('active');
-  if(s==='home')renderHome();
-  if(s==='inventory'){currentCategory=null;renderInventory();}
-  if(s==='shopping')renderShopping();
-  if(s==='shared')renderSharedTab();
-}
- 
-/* ── OVERLAYS ── */
-function openNotif(){document.getElementById('notifPanel').classList.add('open');document.querySelectorAll('.notif-dot').forEach(d=>d.style.display='none');}
-function closeNotif(){document.getElementById('notifPanel').classList.remove('open');}
-function openMenu(){document.getElementById('menuDrawer').classList.add('open');}
-function closeMenu(){document.getElementById('menuDrawer').classList.remove('open');}
-function openSettings(name){
-  document.getElementById('settings-'+name).classList.add('open');
-  if(name==='categories')renderCategoryChips();
-  if(name==='units')renderUnitChips();
-  if(name==='permissions')renderPermissions();
-  if(name==='history')renderHistoryPanel();
-}
-function closeSettings(name){document.getElementById('settings-'+name).classList.remove('open');}
- 
-function deleteNotif(id){
-  const el=document.getElementById(id);if(el)el.remove();
-  if(!document.querySelectorAll('#notifList .notif-item').length)
-    document.getElementById('notifList').innerHTML='<div style="padding:24px 20px;text-align:center;font-size:13px;color:var(--muted);">No notifications</div>';
-}
- 
-/* ── CATEGORIES SETTINGS ── */
-function renderCategoryChips(){
-  const inUse=new Set(inventory.map(i=>i.category));
-  document.getElementById('categoryChips').innerHTML=categories.map(c=>{
-    const used=inUse.has(c);
-    return `<span class="tag-chip">${c}<span class="del ${used?'locked':''}" onclick="${used?`showToast('${c} is used by an item and cannot be removed')`:`removeCategory('${c}')`}" title="${used?'In use by an item':''}">${used?'🔒':'×'}</span></span>`;
-  }).join('');
-}
-function removeCategory(c){
-  categories=categories.filter(x=>x!==c);
-  delete bgMap[c];delete iconMap[c];
-  renderCategoryChips();populateCategorySelects();showToast(c+' removed');
-}
-function addCategory(){
-  const v=document.getElementById('newCategoryInput').value.trim();
-  if(!v)return;if(categories.includes(v)){showToast('Already exists');return;}
-  categories.push(v);bgMap[v]='#F1EFE8';iconMap[v]=iconMap.Other;
-  renderCategoryChips();populateCategorySelects();
-  document.getElementById('newCategoryInput').value='';showToast(v+' added');
-}
- 
-/* ── UNITS SETTINGS ── */
-function renderUnitChips(){
-  const inUse=new Set(inventory.map(i=>i.unit));
-  document.getElementById('unitChips').innerHTML=units.map(u=>{
-    const used=inUse.has(u);
-    return `<span class="tag-chip">${u}<span class="del ${used?'locked':''}" onclick="${used?`showToast('${u} is used by an item and cannot be removed')`:`removeUnit('${u}')`}" title="${used?'In use by an item':''}">${used?'🔒':'×'}</span></span>`;
-  }).join('');
-}
-function removeUnit(u){
-  units=units.filter(x=>x!==u);renderUnitChips();populateUnitSelects();showToast(u+' removed');
-}
-function addUnit(){
-  const v=document.getElementById('newUnitInput').value.trim();
-  if(!v)return;if(units.includes(v)){showToast('Already exists');return;}
-  units.push(v);renderUnitChips();populateUnitSelects();
-  document.getElementById('newUnitInput').value='';showToast(v+' added');
-}
- 
-/* ── PERMISSIONS SETTINGS ── */
-function renderPermissions(){
-  document.getElementById('permissionsList').innerHTML=members.length?members.map(m=>`
+  /* ── ICONS / COLORS ── */
+  const iconMap={
+    Pantry:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="5" y="2" width="6" height="10" rx="2" stroke="#0F6E56" stroke-width="1.2"/><path d="M5 6h6" stroke="#0F6E56" stroke-width="1.2"/></svg>`,
+    Fridge:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="4" y="2" width="8" height="12" rx="2" stroke="#185FA5" stroke-width="1.2"/><path d="M4 7h8" stroke="#185FA5" stroke-width="1.2"/></svg>`,
+    Cleaning:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3C5.5 3 4 5 4 7.5c0 2 1.2 4 4 4s4-2 4-4.5C12 5 10.5 3 8 3z" stroke="#633806" stroke-width="1.2" fill="none"/></svg>`,
+    Household:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="3" y="4" width="10" height="7" rx="1.5" stroke="#3B6D11" stroke-width="1.2"/><path d="M6 4V3M10 4V3" stroke="#3B6D11" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+    Health:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M3 8h10" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+    'Personal care':`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#534AB7" stroke-width="1.2"/></svg>`,
+    Other:`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5" stroke="#888780" stroke-width="1.2"/></svg>`
+  };
+  const bgMap={Pantry:'#E1F5EE',Fridge:'#E6F1FB',Cleaning:'#FAEEDA',Household:'#EAF3DE',Health:'#EEEDFE','Personal care':'#EEEDFE',Other:'#F1EFE8'};
+
+  /* ── STATE ── */
+  let categories=['Pantry','Fridge','Cleaning','Household','Health','Personal care','Other'];
+  let units=['units','bottles','boxes','rolls','bags','cans','oz','lbs','gallons','packs'];
+  let locations=['Kitchen','Bathroom','Garage','Laundry','Other'];
+  let members=[
+    {id:'m0',name:'Sam Johnson',perm:'edit',initials:'SJ',bg:'#E6F1FB',color:'#0C447C'},
+    {id:'m1',name:'Morgan Rivera',perm:'edit',initials:'MR',bg:'#FBEAF0',color:'#72243E'},
+    {id:'m2',name:'Taylor Lee',perm:'view',initials:'TL',bg:'#EEEDFE',color:'#3C3489'}
+  ];
+  let favFreq='2 months';
+  let history=[];
+  const MAX_HISTORY=30;
+  let currentCategory=null; // null = category grid, string = items in that category
+
+  let inventory=[
+    {id:1,name:'Olive oil',category:'Pantry',location:'Kitchen',qty:1,unit:'bottles',status:'low',favorite:true,addedDate:'Jan 15, 2025',addedBy:'Alex Johnson'},
+    {id:2,name:'Pasta',category:'Pantry',location:'Kitchen',qty:3,unit:'boxes',status:'ok',favorite:true,addedDate:'Jan 18, 2025',addedBy:'Alex Johnson'},
+    {id:3,name:'Dish soap',category:'Cleaning',location:'Kitchen',qty:1,unit:'bottles',status:'low',favorite:false,addedDate:'Feb 2, 2025',addedBy:'Sam Johnson'},
+    {id:4,name:'Paper towels',category:'Household',location:'Kitchen',qty:0,unit:'rolls',status:'out',favorite:false,addedDate:'Feb 10, 2025',addedBy:'Alex Johnson'},
+    {id:5,name:'Milk',category:'Fridge',location:'Kitchen',qty:2,unit:'units',status:'ok',favorite:true,addedDate:'Feb 14, 2025',addedBy:'Morgan Rivera'},
+    {id:6,name:'Eggs',category:'Fridge',location:'Kitchen',qty:6,unit:'units',status:'ok',favorite:false,addedDate:'Feb 20, 2025',addedBy:'Alex Johnson'},
+    {id:7,name:'Laundry detergent',category:'Cleaning',location:'Laundry',qty:1,unit:'bottles',status:'low',favorite:false,addedDate:'Mar 1, 2025',addedBy:'Sam Johnson'},
+  ];
+  let nextId=10;
+  let shoppingList=[
+    {id:'s1',name:'Orange juice',category:'Fridge',done:false,addedBy:'Alex Johnson'},
+    {id:'s2',name:'Bread',category:'Pantry',done:false,addedBy:'Morgan Rivera'},
+    {id:'s3',name:'Trash bags',category:'Household',done:false,addedBy:'Sam Johnson'},
+    {id:'s4',name:'Coffee',category:'Pantry',done:false,addedBy:'Alex Johnson'},
+  ];
+  let nextShopId=10;
+  let pendingRemoveId=null;
+
+  /* ── HELPERS ── */
+  function fmtDate(d){return d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+  function todayStr(){return fmtDate(new Date());}
+  function badgeHTML(s){if(s==='low')return'<span class="badge badge-low">Low</span>';if(s==='out')return'<span class="badge badge-out">Out</span>';return'<span class="badge badge-ok">In stock</span>';}
+  function starHTML(){return`<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1l1.1 2.2 2.4.4-1.7 1.7.4 2.4L5 6.6 2.8 7.7l.4-2.4L1.5 3.6l2.4-.4L5 1z" fill="#BA7517"/></svg>`;}
+  function starBtn(id, isFav){
+    return isFav
+            ? `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="pointer-events:none;flex-shrink:0;"><path d="M8 2l1.6 3.3 3.6.5-2.6 2.5.6 3.6L8 10.2l-3.2 1.7.6-3.6L2.8 5.8l3.6-.5L8 2z" fill="#BA7517" stroke="#BA7517" stroke-width="0.5" stroke-linejoin="round"/></svg>`
+            : `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" style="pointer-events:none;flex-shrink:0;"><path d="M8 2l1.6 3.3 3.6.5-2.6 2.5.6 3.6L8 10.2l-3.2 1.7.6-3.6L2.8 5.8l3.6-.5L8 2z" fill="none" stroke="#b0aead" stroke-width="1.3" stroke-linejoin="round"/></svg>`;
+  }
+  function toggleFavorite(id){
+    const it=inventory.find(i=>i.id===id);if(!it)return;
+    it.favorite=!it.favorite;
+    showToast(it.favorite ? it.name+' added to favorites' : it.name+' removed from favorites');
+    if(currentCategory!==null) renderCatItems();
+    renderHome();
+  }const CART=`<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 1.5h1.5l1.5 4.5h4.5l1.5-3H3.5" stroke="#1D9E75" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="10" r="0.8" fill="#1D9E75"/><circle cx="8.5" cy="10" r="0.8" fill="#1D9E75"/></svg>`;
+  const EDIT=`<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M7.5 1.5l2 2-6 6H1.5v-2l6-6z" stroke="#888780" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const X=`<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 2l7 7M9 2l-7 7" stroke="#888780" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+  const BACK_ARROW=`<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1a1a18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  function permLabel(p){if(p==='edit')return'Can view & edit';if(p==='none')return'No access';return'View only';}
+
+  function addHistoryEntry(action,detail){
+    history.unshift({action,detail,date:todayStr(),by:'Alex Johnson'});
+    if(history.length>MAX_HISTORY)history=history.slice(0,MAX_HISTORY);
+  }
+
+  function populateCategorySelects(){
+    ['addCategory','editCategory','shopItemCat'].forEach(id=>{
+      const el=document.getElementById(id);if(!el)return;
+      const cur=el.value;
+      el.innerHTML=categories.map(c=>`<option>${c}</option>`).join('');
+      if(categories.includes(cur))el.value=cur;
+    });
+  }
+  function populateUnitSelects(){
+    ['addUnit','editUnit'].forEach(id=>{
+      const el=document.getElementById(id);if(!el)return;
+      const cur=el.value;
+      el.innerHTML=units.map(u=>`<option>${u}</option>`).join('');
+      if(units.includes(cur))el.value=cur;
+    });
+  }
+
+  /* ── NAVIGATION ── */
+  function navigate(s){
+    document.querySelectorAll('.screen').forEach(e=>e.classList.remove('active'));
+    document.getElementById('screen-'+s).classList.add('active');
+    if(s==='home')renderHome();
+    if(s==='inventory'){currentCategory=null;renderInventory();}
+    if(s==='shopping')renderShopping();
+    if(s==='shared')renderSharedTab();
+  }
+
+  /* ── OVERLAYS ── */
+  function openNotif(){document.getElementById('notifPanel').classList.add('open');document.querySelectorAll('.notif-dot').forEach(d=>d.style.display='none');}
+  function closeNotif(){document.getElementById('notifPanel').classList.remove('open');}
+  function openMenu(){document.getElementById('menuDrawer').classList.add('open');}
+  function closeMenu(){document.getElementById('menuDrawer').classList.remove('open');}
+  function openSettings(name){
+    document.getElementById('settings-'+name).classList.add('open');
+    if(name==='categories')renderCategoryChips();
+    if(name==='units')renderUnitChips();
+    if(name==='permissions')renderPermissions();
+    if(name==='history')renderHistoryPanel();
+  }
+  function closeSettings(name){document.getElementById('settings-'+name).classList.remove('open');}
+
+  function deleteNotif(id){
+    const el=document.getElementById(id);if(el)el.remove();
+    if(!document.querySelectorAll('#notifList .notif-item').length)
+      document.getElementById('notifList').innerHTML='<div style="padding:24px 20px;text-align:center;font-size:13px;color:var(--muted);">No notifications</div>';
+  }
+
+  /* ── CATEGORIES SETTINGS ── */
+  function renderCategoryChips(){
+    const inUse=new Set(inventory.map(i=>i.category));
+    document.getElementById('categoryChips').innerHTML=categories.map(c=>{
+      const used=inUse.has(c);
+      return `<span class="tag-chip">${c}<span class="del ${used?'locked':''}" onclick="${used?`showToast('${c} is used by an item and cannot be removed')`:`removeCategory('${c}')`}" title="${used?'In use by an item':''}">${used?'🔒':'×'}</span></span>`;
+    }).join('');
+  }
+  function removeCategory(c){
+    categories=categories.filter(x=>x!==c);
+    delete bgMap[c];delete iconMap[c];
+    renderCategoryChips();populateCategorySelects();showToast(c+' removed');
+  }
+  function addCategory(){
+    const v=document.getElementById('newCategoryInput').value.trim();
+    if(!v)return;if(categories.includes(v)){showToast('Already exists');return;}
+    categories.push(v);bgMap[v]='#F1EFE8';iconMap[v]=iconMap.Other;
+    renderCategoryChips();populateCategorySelects();
+    document.getElementById('newCategoryInput').value='';showToast(v+' added');
+  }
+
+  /* ── UNITS SETTINGS ── */
+  function renderUnitChips(){
+    const inUse=new Set(inventory.map(i=>i.unit));
+    document.getElementById('unitChips').innerHTML=units.map(u=>{
+      const used=inUse.has(u);
+      return `<span class="tag-chip">${u}<span class="del ${used?'locked':''}" onclick="${used?`showToast('${u} is used by an item and cannot be removed')`:`removeUnit('${u}')`}" title="${used?'In use by an item':''}">${used?'🔒':'×'}</span></span>`;
+    }).join('');
+  }
+  function removeUnit(u){
+    units=units.filter(x=>x!==u);renderUnitChips();populateUnitSelects();showToast(u+' removed');
+  }
+  function addUnit(){
+    const v=document.getElementById('newUnitInput').value.trim();
+    if(!v)return;if(units.includes(v)){showToast('Already exists');return;}
+    units.push(v);renderUnitChips();populateUnitSelects();
+    document.getElementById('newUnitInput').value='';showToast(v+' added');
+  }
+
+  /* ── PERMISSIONS SETTINGS ── */
+  function renderPermissions(){
+    document.getElementById('permissionsList').innerHTML=members.length?members.map(m=>`
     <div class="perm-row">
       <div class="perm-name">${m.name}</div>
       <div class="perm-btns">
@@ -1023,19 +672,19 @@ function renderPermissions(){
         <button class="perm-btn ${m.perm==='none'?'active':''}" onclick="setPerm('${m.id}','none')">No access</button>
       </div>
     </div>`).join(''):'<div style="font-size:13px;color:var(--muted);padding:16px 0;text-align:center;">No shared members yet</div>';
-}
-function setPerm(id,perm){
-  const m=members.find(x=>x.id===id);if(!m)return;
-  m.perm=perm;
-  renderPermissions();
-  renderSharedTab(); // live update Shared tab
-  showToast('Permission updated for '+m.name);
-}
- 
-/* ── SHARED TAB ── */
-function renderSharedTab(){
-  const ml=document.getElementById('membersList');if(!ml)return;
-  ml.innerHTML=members.map(m=>`
+  }
+  function setPerm(id,perm){
+    const m=members.find(x=>x.id===id);if(!m)return;
+    m.perm=perm;
+    renderPermissions();
+    renderSharedTab(); // live update Shared tab
+    showToast('Permission updated for '+m.name);
+  }
+
+  /* ── SHARED TAB ── */
+  function renderSharedTab(){
+    const ml=document.getElementById('membersList');if(!ml)return;
+    ml.innerHTML=members.map(m=>`
     <div class="member-row" data-id="${m.id}">
       <div class="mem-left">
         <div class="mem-avatar" style="background:${m.bg};color:${m.color};">${m.initials}</div>
@@ -1048,95 +697,95 @@ function renderSharedTab(){
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></svg>
       </div>
     </div>`).join('')||'<div style="font-size:13px;color:var(--muted);padding:16px 0;text-align:center;">No members yet</div>';
-  document.getElementById('memberCount').textContent='('+members.length+')';
-}
- 
-/* ── HISTORY PANEL ── */
-function renderHistoryPanel(){
-  document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="history-row"><div class="history-action">${h.action}</div><div class="history-meta">${h.detail} · ${h.date} · by ${h.by}</div></div>`).join(''):'<div style="font-size:13px;color:var(--muted);padding:16px 0;text-align:center;">No history yet</div>';
-}
- 
-/* ── FAVORITES SETTINGS ── */
-function setFreq(btn,label){
-  document.querySelectorAll('.freq-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');favFreq=label;
-  const fl=document.getElementById('freqLabel');if(fl)fl.textContent='repeat purchases · '+label;
-  showToast('Tracking window set to '+label);
-}
- 
-/* ── PRIVACY ── */
-function removeAllShared(){
-  document.getElementById('confirmTitle').textContent='Remove all shared accounts?';
-  document.getElementById('confirmSub').textContent='All household members will lose access immediately.';
-  document.getElementById('confirmAction').onclick=()=>{
-    members=[];renderSharedTab();
-    document.getElementById('confirmSheet').classList.remove('open');showToast('All shared accounts removed');
-  };
-  document.getElementById('confirmSheet').classList.add('open');
-}
-function deleteAllData(){
-  document.getElementById('confirmTitle').textContent='Delete all data?';
-  document.getElementById('confirmSub').textContent='This permanently deletes your inventory, shopping list, history, and all settings.';
-  document.getElementById('confirmAction').onclick=()=>{
-    inventory=[];shoppingList=[];history=[];members=[];
-    renderHome();renderShopping();renderSharedTab();
-    document.getElementById('confirmSheet').classList.remove('open');showToast('All data deleted');
-  };
-  document.getElementById('confirmSheet').classList.add('open');
-}
- 
-/* ── EDIT ITEM ── */
-function openEditSheet(id){
-  const it=inventory.find(i=>i.id===id);if(!it)return;
-  document.getElementById('editId').value=id;
-  document.getElementById('editName').value=it.name;
-  populateCategorySelects();populateUnitSelects();
-  document.getElementById('editCategory').value=it.category;
-  document.getElementById('editLocation').value=it.location;
-  document.getElementById('editQty').value=it.qty;
-  document.getElementById('editUnit').value=it.unit;
-  document.getElementById('editStatus').value=it.status;
-  document.getElementById('editSheet').classList.add('open');
-}
-function closeEditSheet(){document.getElementById('editSheet').classList.remove('open');}
-function confirmEdit(){
-  const id=parseInt(document.getElementById('editId').value);
-  const it=inventory.find(i=>i.id===id);if(!it)return;
-  it.name=document.getElementById('editName').value.trim()||it.name;
-  it.category=document.getElementById('editCategory').value;
-  it.location=document.getElementById('editLocation').value;
-  it.qty=parseInt(document.getElementById('editQty').value)||0;
-  it.unit=document.getElementById('editUnit').value;
-  it.status=document.getElementById('editStatus').value;
-  addHistoryEntry('Edited: '+it.name,'qty → '+it.qty+' '+it.unit+', status → '+it.status);
-  closeEditSheet();renderInventory();renderHome();showToast(it.name+' updated');
-}
- 
-/* ── ADD TO SHOPPING ── */
-function addToShoppingFromInventory(id){
-  const it=inventory.find(i=>i.id===id);if(!it)return;
-  const already=shoppingList.find(s=>s.name.toLowerCase()===it.name.toLowerCase()&&!s.done);
-  if(already){showToast(it.name+' already on list');return;}
-  shoppingList.push({id:'s'+nextShopId++,name:it.name,category:it.category,done:false,addedBy:'Alex Johnson'});
-  addHistoryEntry('Added to shopping list: '+it.name,'from inventory');
-  showToast(it.name+' added to shopping list');
-}
- 
-/* ── RENDER HOME ── */
-function renderHome(){
-  document.getElementById('totalCount').textContent=inventory.length;
-  document.getElementById('lowCount').textContent=inventory.filter(i=>i.status==='low'||i.status==='out').length;
-  const favs=inventory.filter(i=>i.favorite);
-  document.getElementById('favsStrip').innerHTML=favs.map(it=>`
+    document.getElementById('memberCount').textContent='('+members.length+')';
+  }
+
+  /* ── HISTORY PANEL ── */
+  function renderHistoryPanel(){
+    document.getElementById('historyList').innerHTML=history.length?history.map(h=>`<div class="history-row"><div class="history-action">${h.action}</div><div class="history-meta">${h.detail} · ${h.date} · by ${h.by}</div></div>`).join(''):'<div style="font-size:13px;color:var(--muted);padding:16px 0;text-align:center;">No history yet</div>';
+  }
+
+  /* ── FAVORITES SETTINGS ── */
+  function setFreq(btn,label){
+    document.querySelectorAll('.freq-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');favFreq=label;
+    const fl=document.getElementById('freqLabel');if(fl)fl.textContent='repeat purchases · '+label;
+    showToast('Tracking window set to '+label);
+  }
+
+  /* ── PRIVACY ── */
+  function removeAllShared(){
+    document.getElementById('confirmTitle').textContent='Remove all shared accounts?';
+    document.getElementById('confirmSub').textContent='All household members will lose access immediately.';
+    document.getElementById('confirmAction').onclick=()=>{
+      members=[];renderSharedTab();
+      document.getElementById('confirmSheet').classList.remove('open');showToast('All shared accounts removed');
+    };
+    document.getElementById('confirmSheet').classList.add('open');
+  }
+  function deleteAllData(){
+    document.getElementById('confirmTitle').textContent='Delete all data?';
+    document.getElementById('confirmSub').textContent='This permanently deletes your inventory, shopping list, history, and all settings.';
+    document.getElementById('confirmAction').onclick=()=>{
+      inventory=[];shoppingList=[];history=[];members=[];
+      renderHome();renderShopping();renderSharedTab();
+      document.getElementById('confirmSheet').classList.remove('open');showToast('All data deleted');
+    };
+    document.getElementById('confirmSheet').classList.add('open');
+  }
+
+  /* ── EDIT ITEM ── */
+  function openEditSheet(id){
+    const it=inventory.find(i=>i.id===id);if(!it)return;
+    document.getElementById('editId').value=id;
+    document.getElementById('editName').value=it.name;
+    populateCategorySelects();populateUnitSelects();
+    document.getElementById('editCategory').value=it.category;
+    document.getElementById('editLocation').value=it.location;
+    document.getElementById('editQty').value=it.qty;
+    document.getElementById('editUnit').value=it.unit;
+    document.getElementById('editStatus').value=it.status;
+    document.getElementById('editSheet').classList.add('open');
+  }
+  function closeEditSheet(){document.getElementById('editSheet').classList.remove('open');}
+  function confirmEdit(){
+    const id=parseInt(document.getElementById('editId').value);
+    const it=inventory.find(i=>i.id===id);if(!it)return;
+    it.name=document.getElementById('editName').value.trim()||it.name;
+    it.category=document.getElementById('editCategory').value;
+    it.location=document.getElementById('editLocation').value;
+    it.qty=parseInt(document.getElementById('editQty').value)||0;
+    it.unit=document.getElementById('editUnit').value;
+    it.status=document.getElementById('editStatus').value;
+    addHistoryEntry('Edited: '+it.name,'qty → '+it.qty+' '+it.unit+', status → '+it.status);
+    closeEditSheet();renderInventory();renderHome();showToast(it.name+' updated');
+  }
+
+  /* ── ADD TO SHOPPING ── */
+  function addToShoppingFromInventory(id){
+    const it=inventory.find(i=>i.id===id);if(!it)return;
+    const already=shoppingList.find(s=>s.name.toLowerCase()===it.name.toLowerCase()&&!s.done);
+    if(already){showToast(it.name+' already on list');return;}
+    shoppingList.push({id:'s'+nextShopId++,name:it.name,category:it.category,done:false,addedBy:'Alex Johnson'});
+    addHistoryEntry('Added to shopping list: '+it.name,'from inventory');
+    showToast(it.name+' added to shopping list');
+  }
+
+  /* ── RENDER HOME ── */
+  function renderHome(){
+    document.getElementById('totalCount').textContent=inventory.length;
+    document.getElementById('lowCount').textContent=inventory.filter(i=>i.status==='low'||i.status==='out').length;
+    const favs=inventory.filter(i=>i.favorite);
+    document.getElementById('favsStrip').innerHTML=favs.map(it=>`
     <div class="fav-chip" onclick="openItemDetail(${it.id})" style="cursor:pointer;">
       <div class="fav-icon" style="background:${bgMap[it.category]||'#F1EFE8'};">${iconMap[it.category]||iconMap.Other}</div>
       <span class="fav-name">${it.name}</span>
       ${badgeHTML(it.status)}
     </div>`).join('')||'<div style="font-size:12px;color:var(--muted);padding:10px 0;">No favorites yet. Tap a star on any item to add it.</div>';
- 
-  // Recent Actions — last 10 history entries
-  const recent=history.slice(0,10);
-  document.getElementById('homeItemsList').innerHTML=recent.length?recent.map(h=>`
+
+    // Recent Actions — last 10 history entries
+    const recent=history.slice(0,10);
+    document.getElementById('homeItemsList').innerHTML=recent.length?recent.map(h=>`
     <div class="item-row" style="cursor:default;">
       <div class="item-left">
         <div class="item-icon" style="background:var(--bg);border:1px solid var(--border);">
@@ -1149,40 +798,40 @@ function renderHome(){
         </div>
       </div>
     </div>`).join(''):'<div style="font-size:12px;color:var(--muted);padding:12px 0;text-align:center;">No recent actions yet.</div>';
-}
- 
-/* ── ITEM DETAIL OVERLAY ── */
-function openItemDetail(id){
-  const it=inventory.find(i=>i.id===id);if(!it)return;
-  document.getElementById('detailIcon').style.background=bgMap[it.category]||'#F1EFE8';
-  document.getElementById('detailIcon').innerHTML=(iconMap[it.category]||iconMap.Other).replace('width="16"','width="20"').replace('height="16"','height="20"');
-  document.getElementById('detailName').textContent=it.name;
-  document.getElementById('detailStar').innerHTML=`<div onclick="toggleFavoriteAndRefreshDetail(${id})" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:${it.favorite?'#FAEEDA':'var(--bg)'};border:1px solid ${it.favorite?'#BA7517':'var(--border)'};" title="${it.favorite?'Remove from favorites':'Add to favorites'}">${starBtn(id,it.favorite)}</div>`;
-  document.getElementById('detailBadge').innerHTML=badgeHTML(it.status);
-  document.getElementById('detailCategory').textContent=it.category;
-  document.getElementById('detailLocation').textContent=it.location;
-  document.getElementById('detailQty').textContent=it.qty+' '+it.unit;
-  document.getElementById('detailDate').textContent=it.addedDate;
-  document.getElementById('detailBy').textContent=it.addedBy;
-  document.getElementById('itemDetailSheet').classList.add('open');
-}
-function toggleFavoriteAndRefreshDetail(id){
-  toggleFavorite(id);
-  openItemDetail(id); // re-render detail with updated star state
-}
- 
-/* ── MANAGE FAVORITES ── */
-function openManageFavs(){
-  renderManageFavsList();
-  document.getElementById('manageFavsPanel').classList.add('open');
-}
-function closeManageFavs(){
-  document.getElementById('manageFavsPanel').classList.remove('open');
-  renderHome();
-}
-function renderManageFavsList(){
-  const favs=inventory.filter(i=>i.favorite);
-  document.getElementById('manageFavsList').innerHTML=favs.length?favs.map(it=>`
+  }
+
+  /* ── ITEM DETAIL OVERLAY ── */
+  function openItemDetail(id){
+    const it=inventory.find(i=>i.id===id);if(!it)return;
+    document.getElementById('detailIcon').style.background=bgMap[it.category]||'#F1EFE8';
+    document.getElementById('detailIcon').innerHTML=(iconMap[it.category]||iconMap.Other).replace('width="16"','width="20"').replace('height="16"','height="20"');
+    document.getElementById('detailName').textContent=it.name;
+    document.getElementById('detailStar').innerHTML=`<div onclick="toggleFavoriteAndRefreshDetail(${id})" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;background:${it.favorite?'#FAEEDA':'var(--bg)'};border:1px solid ${it.favorite?'#BA7517':'var(--border)'};" title="${it.favorite?'Remove from favorites':'Add to favorites'}">${starBtn(id,it.favorite)}</div>`;
+    document.getElementById('detailBadge').innerHTML=badgeHTML(it.status);
+    document.getElementById('detailCategory').textContent=it.category;
+    document.getElementById('detailLocation').textContent=it.location;
+    document.getElementById('detailQty').textContent=it.qty+' '+it.unit;
+    document.getElementById('detailDate').textContent=it.addedDate;
+    document.getElementById('detailBy').textContent=it.addedBy;
+    document.getElementById('itemDetailSheet').classList.add('open');
+  }
+  function toggleFavoriteAndRefreshDetail(id){
+    toggleFavorite(id);
+    openItemDetail(id); // re-render detail with updated star state
+  }
+
+  /* ── MANAGE FAVORITES ── */
+  function openManageFavs(){
+    renderManageFavsList();
+    document.getElementById('manageFavsPanel').classList.add('open');
+  }
+  function closeManageFavs(){
+    document.getElementById('manageFavsPanel').classList.remove('open');
+    renderHome();
+  }
+  function renderManageFavsList(){
+    const favs=inventory.filter(i=>i.favorite);
+    document.getElementById('manageFavsList').innerHTML=favs.length?favs.map(it=>`
     <div class="item-row">
       <div class="item-left">
         <div class="item-icon" style="background:${bgMap[it.category]||'#F1EFE8'};">${iconMap[it.category]||iconMap.Other}</div>
@@ -1197,95 +846,95 @@ function renderManageFavsList(){
         <div class="row-btn" title="Remove from favorites" onclick="removeFav(${it.id});renderManageFavsList();">${X}</div>
       </div>
     </div>`).join(''):'<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">No favorites yet.</div>';
-}
-function removeFav(id){
-  const it=inventory.find(i=>i.id===id);if(!it)return;
-  it.favorite=false;
-  renderHome();
-  showToast(it.name+' removed from favorites');
-}
- 
-/* ADD FAVORITE */
-function openAddFavSheet(){
-  const nonFavs=inventory.filter(i=>!i.favorite);
-  const sel=document.getElementById('favItemSelect');
-  sel.innerHTML=nonFavs.length
-    ?nonFavs.map(i=>`<option value="${i.id}">${i.name} (${i.category})</option>`).join('')
-    :'<option value="">No items to add</option>';
-  document.getElementById('addFavSheet').classList.add('open');
-}
-function closeAddFavSheet(){document.getElementById('addFavSheet').classList.remove('open');}
-function confirmAddFav(){
-  const id=parseInt(document.getElementById('favItemSelect').value);
-  const it=inventory.find(i=>i.id===id);
-  if(!it){showToast('No item selected');return;}
-  it.favorite=true;
-  closeAddFavSheet();renderManageFavsList();
-  showToast(it.name+' added to favorites');
-}
- 
-/* EDIT FAVORITE */
-function openEditFavSheet(id){
-  document.getElementById('editFavId').value=id;
-  // Populate with all inventory items so they can swap what the favorite points to
-  const sel=document.getElementById('editFavItemSelect');
-  sel.innerHTML=inventory.map(i=>`<option value="${i.id}" ${i.id===id?'selected':''}>${i.name} (${i.category})</option>`).join('');
-  document.getElementById('editFavSheet').classList.add('open');
-}
-function closeEditFavSheet(){document.getElementById('editFavSheet').classList.remove('open');}
-function confirmEditFav(){
-  const oldId=parseInt(document.getElementById('editFavId').value);
-  const newId=parseInt(document.getElementById('editFavItemSelect').value);
-  const oldItem=inventory.find(i=>i.id===oldId);
-  const newItem=inventory.find(i=>i.id===newId);
-  if(!newItem)return;
-  if(oldItem&&oldId!==newId) oldItem.favorite=false;
-  newItem.favorite=true;
-  closeEditFavSheet();renderManageFavsList();renderHome();
-  showToast('Favorite updated');
-}
- 
-/* ── RENDER INVENTORY (category grid + drill-down) ── */
-function renderInventory(){
-  const container=document.getElementById('inventoryContent');
-  if(currentCategory===null){
-    // Show category grid
-    const used=categories.filter(c=>inventory.some(i=>i.category===c));
-    const all=used.length?used:categories;
-    container.innerHTML=`<div class="page-title">Inventory</div><div class="cat-grid">${all.map(c=>{
-      const items=inventory.filter(i=>i.category===c);
-      const low=items.filter(i=>i.status==='low'||i.status==='out').length;
-      const lowBadge=low?`<span class="badge badge-low" style="margin-top:4px;">${low} low</span>`:'';
-      return `<div class="cat-card" onclick="openCategory('${c}')">
+  }
+  function removeFav(id){
+    const it=inventory.find(i=>i.id===id);if(!it)return;
+    it.favorite=false;
+    renderHome();
+    showToast(it.name+' removed from favorites');
+  }
+
+  /* ADD FAVORITE */
+  function openAddFavSheet(){
+    const nonFavs=inventory.filter(i=>!i.favorite);
+    const sel=document.getElementById('favItemSelect');
+    sel.innerHTML=nonFavs.length
+            ?nonFavs.map(i=>`<option value="${i.id}">${i.name} (${i.category})</option>`).join('')
+            :'<option value="">No items to add</option>';
+    document.getElementById('addFavSheet').classList.add('open');
+  }
+  function closeAddFavSheet(){document.getElementById('addFavSheet').classList.remove('open');}
+  function confirmAddFav(){
+    const id=parseInt(document.getElementById('favItemSelect').value);
+    const it=inventory.find(i=>i.id===id);
+    if(!it){showToast('No item selected');return;}
+    it.favorite=true;
+    closeAddFavSheet();renderManageFavsList();
+    showToast(it.name+' added to favorites');
+  }
+
+  /* EDIT FAVORITE */
+  function openEditFavSheet(id){
+    document.getElementById('editFavId').value=id;
+    // Populate with all inventory items so they can swap what the favorite points to
+    const sel=document.getElementById('editFavItemSelect');
+    sel.innerHTML=inventory.map(i=>`<option value="${i.id}" ${i.id===id?'selected':''}>${i.name} (${i.category})</option>`).join('');
+    document.getElementById('editFavSheet').classList.add('open');
+  }
+  function closeEditFavSheet(){document.getElementById('editFavSheet').classList.remove('open');}
+  function confirmEditFav(){
+    const oldId=parseInt(document.getElementById('editFavId').value);
+    const newId=parseInt(document.getElementById('editFavItemSelect').value);
+    const oldItem=inventory.find(i=>i.id===oldId);
+    const newItem=inventory.find(i=>i.id===newId);
+    if(!newItem)return;
+    if(oldItem&&oldId!==newId) oldItem.favorite=false;
+    newItem.favorite=true;
+    closeEditFavSheet();renderManageFavsList();renderHome();
+    showToast('Favorite updated');
+  }
+
+  /* ── RENDER INVENTORY (category grid + drill-down) ── */
+  function renderInventory(){
+    const container=document.getElementById('inventoryContent');
+    if(currentCategory===null){
+      // Show category grid
+      const used=categories.filter(c=>inventory.some(i=>i.category===c));
+      const all=used.length?used:categories;
+      container.innerHTML=`<div class="page-title">Inventory</div><div class="cat-grid">${all.map(c=>{
+        const items=inventory.filter(i=>i.category===c);
+        const low=items.filter(i=>i.status==='low'||i.status==='out').length;
+        const lowBadge=low?`<span class="badge badge-low" style="margin-top:4px;">${low} low</span>`:'';
+        return `<div class="cat-card" onclick="openCategory('${c}')">
         <div class="cat-card-icon" style="background:${bgMap[c]||'#F1EFE8'};">${iconMap[c]||iconMap.Other}</div>
         <div class="cat-card-name">${c}</div>
         <div class="cat-card-count">${items.length} item${items.length!==1?'s':''}</div>
         ${lowBadge}
       </div>`;
-    }).join('')}</div>`;
-    if(!inventory.length) container.innerHTML+='<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">No items yet. Use the + button to add some.</div>';
-  } else {
-    // Show items inside selected category
-    const items=inventory.filter(i=>i.category===currentCategory);
-    const q=(document.getElementById('catSearch')?.value||'').toLowerCase();
-    const filtered=q?items.filter(i=>i.name.toLowerCase().includes(q)):items;
-    container.innerHTML=`
+      }).join('')}</div>`;
+      if(!inventory.length) container.innerHTML+='<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">No items yet. Use the + button to add some.</div>';
+    } else {
+      // Show items inside selected category
+      const items=inventory.filter(i=>i.category===currentCategory);
+      const q=(document.getElementById('catSearch')?.value||'').toLowerCase();
+      const filtered=q?items.filter(i=>i.name.toLowerCase().includes(q)):items;
+      container.innerHTML=`
       <div class="subview-head">
         <button class="subview-back" onclick="currentCategory=null;renderInventory()">${BACK_ARROW}</button>
         <span class="subview-title">${currentCategory}</span>
       </div>
       <input type="text" class="form-input" id="catSearch" placeholder="Search ${currentCategory}..." oninput="renderCatItems()" style="margin-bottom:14px;">
       <div id="catItemsList"></div>`;
-    renderCatItems();
+      renderCatItems();
+    }
   }
-}
- 
-function openCategory(c){currentCategory=c;renderInventory();}
- 
-function renderCatItems(){
-  const q=(document.getElementById('catSearch')?.value||'').toLowerCase();
-  const items=inventory.filter(i=>i.category===currentCategory&&(q?i.name.toLowerCase().includes(q):true));
-  document.getElementById('catItemsList').innerHTML=items.map(it=>`
+
+  function openCategory(c){currentCategory=c;renderInventory();}
+
+  function renderCatItems(){
+    const q=(document.getElementById('catSearch')?.value||'').toLowerCase();
+    const items=inventory.filter(i=>i.category===currentCategory&&(q?i.name.toLowerCase().includes(q):true));
+    document.getElementById('catItemsList').innerHTML=items.map(it=>`
     <div class="item-row" style="cursor:pointer;" onclick="openItemDetail(${it.id})">
       <div class="item-left">
         <div class="item-icon" style="background:${bgMap[it.category]||'#F1EFE8'};">${iconMap[it.category]||iconMap.Other}</div>
@@ -1302,16 +951,16 @@ function renderCatItems(){
         <div class="row-btn" title="Delete" onclick="deleteItem(${it.id})">${X}</div>
       </div>
     </div>`).join('')||`<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">No items in ${currentCategory}</div>`;
-}
- 
-/* ── RENDER SHOPPING ── */
-function renderShopping(){
-  const list=document.getElementById('shoppingList');
-  const pending=shoppingList.filter(i=>!i.done);
-  const done=shoppingList.filter(i=>i.done);
- 
-  // Items the user explicitly added
-  const row=(it)=>`
+  }
+
+  /* ── RENDER SHOPPING ── */
+  function renderShopping(){
+    const list=document.getElementById('shoppingList');
+    const pending=shoppingList.filter(i=>!i.done);
+    const done=shoppingList.filter(i=>i.done);
+
+    // Items the user explicitly added
+    const row=(it)=>`
     <div class="shop-item ${it.done?'done':''}" id="shop-${it.id}">
       <div class="check-box ${it.done?'checked':''}" onclick="toggleShopItem('${it.id}')">
         ${it.done?`<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`:''}
@@ -1322,24 +971,24 @@ function renderShopping(){
       </div>
       <div class="row-btn" onclick="removeShopItem('${it.id}')">${X}</div>
     </div>`;
- 
-  let html='';
- 
-  if(pending.length){
-    html+=pending.map(row).join('');
-  }
- 
-  // Recommended — low/out items not already on the list
-  const onList=new Set([...pending,...done].map(s=>s.name.toLowerCase()));
-  const recommended=inventory.filter(i=>(i.status==='low'||i.status==='out')&&!onList.has(i.name.toLowerCase()));
- 
-  if(recommended.length){
-    html+=`<div style="display:flex;align-items:center;gap:8px;margin:16px 0 10px;">
+
+    let html='';
+
+    if(pending.length){
+      html+=pending.map(row).join('');
+    }
+
+    // Recommended — low/out items not already on the list
+    const onList=new Set([...pending,...done].map(s=>s.name.toLowerCase()));
+    const recommended=inventory.filter(i=>(i.status==='low'||i.status==='out')&&!onList.has(i.name.toLowerCase()));
+
+    if(recommended.length){
+      html+=`<div style="display:flex;align-items:center;gap:8px;margin:16px 0 10px;">
       <div style="flex:1;height:1px;background:var(--border);"></div>
       <span style="font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Recommended</span>
       <div style="flex:1;height:1px;background:var(--border);"></div>
     </div>`;
-    html+=recommended.map(it=>`
+      html+=recommended.map(it=>`
       <div class="shop-item" style="border-style:dashed;opacity:0.85;">
         <div style="width:22px;height:22px;border-radius:50%;background:${bgMap[it.category]||'#F1EFE8'};display:flex;align-items:center;justify-content:center;flex-shrink:0;">${(iconMap[it.category]||iconMap.Other).replace('width="16"','width="12"').replace('height="16"','height="12"')}</div>
         <div style="flex:1;">
@@ -1348,90 +997,89 @@ function renderShopping(){
         </div>
         <button onclick="addRecommendedToList(${it.id})" style="background:var(--green-light);border:1px solid var(--green);border-radius:var(--radius-sm);padding:4px 10px;font-size:11px;font-weight:500;color:var(--green-dark);font-family:'DM Sans',sans-serif;cursor:pointer;white-space:nowrap;">+ Add</button>
       </div>`).join('');
+    }
+
+    if(done.length){
+      html+=`<div style="font-size:12px;color:var(--muted);margin:14px 0 8px;font-weight:500;">Purchased (${done.length})</div>`;
+      html+=done.map(row).join('');
+    }
+
+    if(!shoppingList.length&&!recommended.length){
+      html='<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">Your shopping list is empty</div>';
+    }
+
+    list.innerHTML=html;
   }
- 
-  if(done.length){
-    html+=`<div style="font-size:12px;color:var(--muted);margin:14px 0 8px;font-weight:500;">Purchased (${done.length})</div>`;
-    html+=done.map(row).join('');
+
+  /* ── SHOPPING ACTIONS ── */
+  function toggleShopItem(id){
+    const it=shoppingList.find(i=>i.id===id);if(!it)return;
+    it.done=!it.done;
+    if(it.done){
+      const exists=inventory.find(i=>i.name.toLowerCase()===it.name.toLowerCase());
+      if(exists){exists.qty=(exists.qty||0)+1;if(exists.status==='out')exists.status='ok';addHistoryEntry('Restocked: '+exists.name,'qty now '+exists.qty);showToast(it.name+' — quantity updated');}
+      else{inventory.push({id:nextId++,name:it.name,category:it.category,location:'Kitchen',qty:1,unit:'units',status:'ok',favorite:false,addedDate:todayStr(),addedBy:it.addedBy});addHistoryEntry('Added from shopping list: '+it.name,'via purchase');showToast(it.name+' added to inventory');}
+    }
+    renderShopping();
   }
- 
-  if(!shoppingList.length&&!recommended.length){
-    html='<div style="font-size:13px;color:var(--muted);text-align:center;padding:24px 0;">Your shopping list is empty</div>';
+  function removeShopItem(id){shoppingList=shoppingList.filter(i=>i.id!==id);renderShopping();}
+  function addRecommendedToList(id){
+    const it=inventory.find(i=>i.id===id);if(!it)return;
+    const already=shoppingList.find(s=>s.name.toLowerCase()===it.name.toLowerCase()&&!s.done);
+    if(already){showToast(it.name+' already on list');renderShopping();return;}
+    shoppingList.push({id:'s'+nextShopId++,name:it.name,category:it.category,done:false,addedBy:'Alex Johnson'});
+    addHistoryEntry('Added to shopping list: '+it.name,'from recommended');
+    renderShopping();showToast(it.name+' added to shopping list');
   }
- 
-  list.innerHTML=html;
-}
- 
-/* ── SHOPPING ACTIONS ── */
-function toggleShopItem(id){
-  const it=shoppingList.find(i=>i.id===id);if(!it)return;
-  it.done=!it.done;
-  if(it.done){
-    const exists=inventory.find(i=>i.name.toLowerCase()===it.name.toLowerCase());
-    if(exists){exists.qty=(exists.qty||0)+1;if(exists.status==='out')exists.status='ok';addHistoryEntry('Restocked: '+exists.name,'qty now '+exists.qty);showToast(it.name+' — quantity updated');}
-    else{inventory.push({id:nextId++,name:it.name,category:it.category,location:'Kitchen',qty:1,unit:'units',status:'ok',favorite:false,addedDate:todayStr(),addedBy:it.addedBy});addHistoryEntry('Added from shopping list: '+it.name,'via purchase');showToast(it.name+' added to inventory');}
+  function openAddShopItem(){document.getElementById('addShopSheet').classList.add('open');populateCategorySelects();}
+  function closeAddShopItem(){document.getElementById('addShopSheet').classList.remove('open');}
+  function confirmAddShopItem(){
+    const name=document.getElementById('shopItemName').value.trim();if(!name)return;
+    shoppingList.push({id:'s'+nextShopId++,name,category:document.getElementById('shopItemCat').value,done:false,addedBy:'Alex Johnson'});
+    addHistoryEntry('Added to shopping list: '+name,'manual entry');
+    document.getElementById('shopItemName').value='';closeAddShopItem();renderShopping();
   }
-  renderShopping();
-}
-function removeShopItem(id){shoppingList=shoppingList.filter(i=>i.id!==id);renderShopping();}
-function addRecommendedToList(id){
-  const it=inventory.find(i=>i.id===id);if(!it)return;
-  const already=shoppingList.find(s=>s.name.toLowerCase()===it.name.toLowerCase()&&!s.done);
-  if(already){showToast(it.name+' already on list');renderShopping();return;}
-  shoppingList.push({id:'s'+nextShopId++,name:it.name,category:it.category,done:false,addedBy:'Alex Johnson'});
-  addHistoryEntry('Added to shopping list: '+it.name,'from recommended');
-  renderShopping();showToast(it.name+' added to shopping list');
-}
-function openAddShopItem(){document.getElementById('addShopSheet').classList.add('open');populateCategorySelects();}
-function closeAddShopItem(){document.getElementById('addShopSheet').classList.remove('open');}
-function confirmAddShopItem(){
-  const name=document.getElementById('shopItemName').value.trim();if(!name)return;
-  shoppingList.push({id:'s'+nextShopId++,name,category:document.getElementById('shopItemCat').value,done:false,addedBy:'Alex Johnson'});
-  addHistoryEntry('Added to shopping list: '+name,'manual entry');
-  document.getElementById('shopItemName').value='';closeAddShopItem();renderShopping();
-}
- 
-/* ── INVENTORY ACTIONS ── */
-function addItem(){
-  const name=document.getElementById('addName').value.trim();if(!name){showToast('Please enter an item name');return;}
-  const item={id:nextId++,name,category:document.getElementById('addCategory').value,location:document.getElementById('addLocation').value,qty:parseInt(document.getElementById('addQty').value)||0,unit:document.getElementById('addUnit').value,status:document.getElementById('addStatus').value,favorite:false,addedDate:todayStr(),addedBy:'Alex Johnson'};
-  inventory.push(item);
-  addHistoryEntry('Added to inventory: '+name,item.category+' · '+item.qty+' '+item.unit);
-  document.getElementById('addName').value='';document.getElementById('addQty').value='1';
-  showToast(name+' added to inventory');navigate('home');
-}
-function deleteItem(id){
-  const it=inventory.find(i=>i.id===id);if(it)addHistoryEntry('Removed: '+it.name,it.category);
-  inventory=inventory.filter(i=>i.id!==id);
-  renderInventory();renderHome();
-}
- 
-/* ── MEMBERS ── */
-function openRemoveMember(id,name){pendingRemoveId=id;document.getElementById('removeSheetTitle').textContent='Remove '+name+'?';document.getElementById('removeMemberSheet').classList.add('open');}
-function closeRemoveMember(){document.getElementById('removeMemberSheet').classList.remove('open');pendingRemoveId=null;}
-function confirmRemoveMember(){
-  if(!pendingRemoveId)return;
-  members=members.filter(m=>m.id!==pendingRemoveId);
-  renderSharedTab();closeRemoveMember();
-}
-function closeAddMember(){document.getElementById('addMemberSheet').classList.remove('open');document.getElementById('newMemberName').value='';document.getElementById('newMemberEmail').value='';}
-function confirmAddMember(){
-  const name=document.getElementById('newMemberName').value.trim();if(!name)return;
-  const initials=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
-  const pal=[['#E6F1FB','#0C447C'],['#FBEAF0','#72243E'],['#EEEDFE','#3C3489'],['#EAF3DE','#27500A'],['#FAEEDA','#633806']];
-  const c=pal[Math.floor(Math.random()*pal.length)];
-  const id='mu'+Date.now();
-  members.push({id,name,perm:'edit',initials,bg:c[0],color:c[1]});
-  renderSharedTab();closeAddMember();showToast('Invite sent to '+name);
-}
-function updateMemberCount(){document.getElementById('memberCount').textContent='('+members.length+')';}
- 
-/* ── TOAST ── */
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
- 
-/* ── INIT ── */
-populateCategorySelects();populateUnitSelects();renderHome();renderShopping();renderSharedTab();
+
+  /* ── INVENTORY ACTIONS ── */
+  function addItem(){
+    const name=document.getElementById('addName').value.trim();if(!name){showToast('Please enter an item name');return;}
+    const item={id:nextId++,name,category:document.getElementById('addCategory').value,location:document.getElementById('addLocation').value,qty:parseInt(document.getElementById('addQty').value)||0,unit:document.getElementById('addUnit').value,status:document.getElementById('addStatus').value,favorite:false,addedDate:todayStr(),addedBy:'Alex Johnson'};
+    inventory.push(item);
+    addHistoryEntry('Added to inventory: '+name,item.category+' · '+item.qty+' '+item.unit);
+    document.getElementById('addName').value='';document.getElementById('addQty').value='1';
+    showToast(name+' added to inventory');navigate('home');
+  }
+  function deleteItem(id){
+    const it=inventory.find(i=>i.id===id);if(it)addHistoryEntry('Removed: '+it.name,it.category);
+    inventory=inventory.filter(i=>i.id!==id);
+    renderInventory();renderHome();
+  }
+
+  /* ── MEMBERS ── */
+  function openRemoveMember(id,name){pendingRemoveId=id;document.getElementById('removeSheetTitle').textContent='Remove '+name+'?';document.getElementById('removeMemberSheet').classList.add('open');}
+  function closeRemoveMember(){document.getElementById('removeMemberSheet').classList.remove('open');pendingRemoveId=null;}
+  function confirmRemoveMember(){
+    if(!pendingRemoveId)return;
+    members=members.filter(m=>m.id!==pendingRemoveId);
+    renderSharedTab();closeRemoveMember();
+  }
+  function closeAddMember(){document.getElementById('addMemberSheet').classList.remove('open');document.getElementById('newMemberName').value='';document.getElementById('newMemberEmail').value='';}
+  function confirmAddMember(){
+    const name=document.getElementById('newMemberName').value.trim();if(!name)return;
+    const initials=name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const pal=[['#E6F1FB','#0C447C'],['#FBEAF0','#72243E'],['#EEEDFE','#3C3489'],['#EAF3DE','#27500A'],['#FAEEDA','#633806']];
+    const c=pal[Math.floor(Math.random()*pal.length)];
+    const id='mu'+Date.now();
+    members.push({id,name,perm:'edit',initials,bg:c[0],color:c[1]});
+    renderSharedTab();closeAddMember();showToast('Invite sent to '+name);
+  }
+  function updateMemberCount(){document.getElementById('memberCount').textContent='('+members.length+')';}
+
+  /* ── TOAST ── */
+  function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+
+  /* ── INIT ── */
+  populateCategorySelects();populateUnitSelects();renderHome();renderShopping();renderSharedTab();
 </script>
 </body>
 </html>
- 
